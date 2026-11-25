@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ title.title }} — Netflix{% endblock %}
+
+{% block content %}
+<section class="detail-hero">
+    <div class="container detail-grid">
+        <div class="detail-poster-col">
+            <img src="{% static title.poster_image %}" alt="{{ title.title }} poster" class="detail-poster-img">
+        </div>
+
+        <div class="detail-info-col">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="{% url 'home' %}">Home</a>
+                <span>/</span>
+                <a href="{% url 'browse' %}">Browse</a>
+                <span>/</span>
+                <a href="{% url 'browse' %}?genre={{ title.genre|urlencode }}">{{ title.genre }}</a>
+                <span>/</span>
+                <span>{{ title.title }}</span>
+            </nav>
+
+            <span class="hero-eyebrow">{{ title.media_type|upper }} &bull; {{ title.genre|upper }}</span>
+            <h1>{{ title.title }}</h1>
+            <p class="detail-tagline">{{ title.tagline }}</p>
+
+            <div class="detail-specs">
+                <span class="spec-match">{{ title.match_score }}% Match</span>
+                <span>{{ title.release_year }}</span>
+                <span class="spec-box">{{ title.maturity_rating }}</span>
+                <span>{{ title.duration_label }}</span>
+                <span class="spec-box">4K HDR</span>
+            </div>
+
+            <p class="detail-description">{{ title.description }}</p>
+
+            <dl class="detail-credits">
+                <div>
+                    <dt>Creator / Director</dt>
+                    <dd>{{ title.creator }}</dd>
+                </div>
+                <div>
+                    <dt>Starring</dt>
+                    <dd>{{ title.cast }}</dd>
+                </div>
+            </dl>
+
+            <div class="detail-actions">
+                <button type="button" class="btn btn-primary btn-lg" id="openPreviewBtn">
+                    &#9654; Watch Preview
+                </button>
+
+                <form method="post" action="{% url 'toggle_watchlist' title.slug %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{% url 'detail' title.slug %}">
+                    <button type="submit" class="btn btn-secondary btn-lg">
+                        {% if in_watchlist %}&check; Saved in My List{% else %}+ Add to My List{% endif %}
+                    </button>
+                </form>
+
+                <a href="{% url 'browse' %}" class="btn btn-outline btn-lg">&larr; Back to Browse</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="preview-modal" id="previewModal" hidden role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-modal-card">
+        <div class="preview-modal-head">
+            <h2 id="previewTitle">{{ title.title }} — Official Preview</h2>
+            <button type="button" class="alert-close" id="closePreviewBtn" aria-label="Close preview">&times;</button>
+        </div>
+        <div class="preview-screen">
+            <img src="{% static title.poster_image %}" alt="{{ title.title }} preview frame" class="preview-bg">
+            <div class="preview-overlay">
+                <span class="badge-chip">NETFLIX PLAYER PREVIEW</span>
+                <p>{{ title.tagline }}</p>
+                <div class="preview-cta-row">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'browse' %}?mylist=1" class="btn btn-primary">Open My List</a>
+                    {% else %}
+                        <a href="{% url 'signup' %}" class="btn btn-primary">Sign Up to Stream Full Title</a>
+                    {% endif %}
+                    <a href="{% url 'plans' %}" class="btn btn-outline">View Membership Plans</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="container section-block">
+    <div class="section-head">
+        <div>
+            <h2>More Like This</h2>
+            <p class="section-sub">Recommended titles in {{ title.genre }} and similar collections.</p>
+        </div>
+        <a href="{% url 'browse' %}?genre={{ title.genre|urlencode }}" class="section-link">More in {{ title.genre }} &rsaquo;</a>
+    </div>
+
+    <div class="catalog-grid">
+        {% for related in related_titles %}
+            <article class="media-card">
+                <a href="{% url 'detail' related.slug %}" class="media-card-poster">
+                    <img src="{% static related.poster_image %}" alt="{{ related.title }} poster" loading="lazy">
+                    <span class="match-pill">{{ related.match_score }}% Match</span>
+                </a>
+                <div class="media-card-body">
+                    <div class="media-card-meta">
+                        <span>{{ related.media_type }}</span>
+                        <span>{{ related.release_year }}</span>
+                        <span>{{ related.genre }}</span>
+                    </div>
+                    <h3><a href="{% url 'detail' related.slug %}">{{ related.title }}</a></h3>
+                    <p class="media-card-tagline">{{ related.tagline }}</p>
+                    <div class="media-card-actions">
+                        <a href="{% url 'detail' related.slug %}" class="btn btn-primary btn-sm">Open Title</a>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+

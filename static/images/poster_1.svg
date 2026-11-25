@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580" width="400" height="580" role="img" aria-label="ORBIT ZERO">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09152b"/>
+      <stop offset="55%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0a0a0d"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.15"/>
+      <stop offset="65%" stop-color="#000000" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="580" fill="url(#bg)"/>
+  
+        <circle cx="200" cy="235" r="95" fill="#e50914" fill-opacity="0.22" stroke="#e50914" stroke-width="2.5"/>
+        <ellipse cx="200" cy="240" rx="145" ry="34" transform="rotate(-18 200 240)" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2"/>
+        <circle cx="305" cy="140" r="5" fill="#ffffff" fill-opacity="0.8"/>
+        <circle cx="95" cy="175" r="3" fill="#ffffff" fill-opacity="0.6"/>
+        <circle cx="270" cy="105" r="2.5" fill="#ffffff" fill-opacity="0.7"/>
+        
+  <rect width="400" height="580" fill="url(#fade)"/>
+  <rect x="24" y="24" width="104" height="26" rx="4" fill="#e50914"/>
+  <text x="76" y="42" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.8">NETFLIX</text>
+  <text x="28" y="468" fill="#e50914" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">SCI-FI SERIES</text>
+  <text x="28" y="514" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="900" letter-spacing="0.8">ORBIT ZERO</text>
+  <rect x="28" y="534" width="64" height="4" rx="2" fill="#e50914"/>
+</svg>
