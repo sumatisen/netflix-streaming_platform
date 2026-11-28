@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Watch History — Aura Cinema{% endblock %}
+{% block content %}
+<section class="container-narrow" style="padding: 2.5rem 0 4rem;">
+    <div class="rail-head" style="margin-bottom: 1.25rem;">
+        <div>
+            <span class="eyebrow">{{ active_profile.name|upper }}</span>
+            <h1 style="margin: 0;">Watch History</h1>
+        </div>
+        <a href="{% url 'accounts:settings' %}" class="btn btn-sm btn-outline">Privacy Controls</a>
+    </div>
+
+    {% if entries %}
+        <div class="surface-card" style="padding: 0.5rem 1.25rem;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Last Watched</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in entries %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'catalog:detail' item.title.slug %}" style="font-weight: 600;">{{ item.title.title }}</a>
+                                {% if item.episode %}
+                                    <div style="font-size: 0.82rem; color: var(--text-secondary);">S{{ item.episode.season.season_number }}E{{ item.episode.episode_number }}: {{ item.episode.title }}</div>
+                                {% endif %}
+                            </td>
+                            <td style="color: var(--text-secondary);">{{ item.watched_at|date:"M d, Y H:i" }}</td>
+                            <td>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <a href="{% url 'playback:player' item.title.slug %}{% if item.episode %}?episode={{ item.episode.id }}{% endif %}" class="btn btn-sm btn-primary">Play</a>
+                                    <form method="post" action="{% url 'playback:delete_history' item.id %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline">Remove</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="surface-card">
+            <h2>No watch history yet</h2>
+            <p style="color: var(--text-secondary);">Titles you stream on {{ active_profile.name }} will appear here.</p>
+            <a href="{% url 'catalog:browse' %}" class="btn btn-primary">Browse Catalog</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

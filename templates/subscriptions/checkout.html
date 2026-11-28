@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Checkout {{ plan.name }} — Aura Cinema{% endblock %}
+{% block content %}
+<section class="auth-stage">
+    <div class="surface-card auth-card">
+        <span class="eyebrow">SUBSCRIPTION CHECKOUT</span>
+        <h1 style="margin: 0 0 0.5rem;">{{ plan.name }} — {{ plan.display_price }}</h1>
+        <p style="color: var(--text-secondary);">{{ plan.description }}</p>
+
+        {% if billing_sandbox_enabled %}
+            <div class="sandbox-banner" style="margin: 1rem 0 1.25rem;">
+                <strong>Development Sandbox Mode:</strong> Confirming below activates this tier in your local database for testing. No payment card is collected and no real money is charged.
+            </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'subscriptions:checkout' plan.slug %}" class="stacked-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-lg btn-primary btn-full">Confirm Plan Selection</button>
+            <a href="{% url 'subscriptions:plans' %}" class="btn btn-outline btn-full">Back to Plans</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ title.title }} — Aura Cinema{% endblock %}
+
+{% block content %}
+<section class="detail-hero">
+    <img src="{% static title.backdrop_image|default:title.poster_image %}" alt="" class="hero-backdrop" style="opacity: 0.34;">
+    <div class="hero-scrim"></div>
+
+    <div class="container detail-grid">
+        <img src="{% static title.poster_image %}" alt="{{ title.title }} poster" class="detail-poster">
+
+        <div>
+            <span class="eyebrow">{{ title.get_kind_display|upper }} · {{ title.language|upper }}</span>
+            <h1 style="margin: 0 0 0.5rem; font-size: clamp(2rem, 3.8vw, 3rem);">{{ title.title }}</h1>
+            <p style="font-size: 1.12rem; color: var(--text-secondary); margin: 0 0 1rem;">{{ title.tagline }}</p>
+
+            <div class="hero-meta-row">
+                <span>{{ title.release_year }}</span>
+                <span class="meta-chip">{{ title.maturity_rating }}</span>
+                <span>{{ title.runtime_minutes }} min</span>
+                {% for g in title.genres.all %}
+                    <a href="{% url 'catalog:genre' g.slug %}" class="aura-pill">{{ g.name }}</a>
+                {% endfor %}
+            </div>
+
+            <p style="max-width: 65ch; margin: 0 0 1.5rem;">{{ title.description }}</p>
+
+            <div class="hero-actions" style="margin-bottom: 1.75rem;">
+                {% if has_playable_media %}
+                    <a href="{% url 'playback:player' title.slug %}" class="btn btn-lg btn-primary">
+                        &#9654; {% if resume_progress %}Resume{% else %}Play{% endif %}
+                    </a>
+                    {% if resume_progress %}
+                        <a href="{% url 'playback:player' title.slug %}?restart=1" class="btn btn-lg btn-surface">Restart</a>
+                    {% endif %}
+                {% else %}
+                    <span class="btn btn-lg btn-outline" aria-disabled="true">Media Source Unavailable</span>
+                {% endif %}
+
+                <form method="post" action="{% url 'watchlist:toggle' title.slug %}" class="js-mylist-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="btn btn-lg btn-surface" aria-pressed="{% if in_watchlist %}true{% else %}false{% endif %}">
+                        {% if in_watchlist %}Saved in My List{% else %}+ Add to My List{% endif %}
+                    </button>
+                </form>
+            </div>
+
+            {% if cast or crew %}
+                <div class="surface-card" style="padding: 1.25rem;">
+                    {% if crew %}
+                        <div style="margin-bottom: 0.5rem;">
+                            <strong style="color: var(--text-secondary); font-size: 0.85rem;">DIRECTORS / CREATORS:</strong>
+                            {% for c in crew %}{{ c.person.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                        </div>
+                    {% endif %}
+                    {% if cast %}
+                        <div>
+                            <strong style="color: var(--text-secondary); font-size: 0.85rem;">CAST:</strong>
+                            {% for c in cast %}{{ c.person.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% if seasons %}
+<section class="container" style="padding: 2.25rem 0;">
+    <div class="rail-head">
+        <h2>Episodes</h2>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            {% for s in seasons %}
+                <a href="?season={{ s.season_number }}" class="aura-pill {% if selected_season and s.id == selected_season.id %}active{% endif %}">
+                    Season {{ s.season_number }}
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="stacked-form" style="margin-top: 1rem;">
+        {% for ep in episodes %}
+            <div class="episode-card">
+                <div class="episode-thumb">
+                    <img src="{% static ep.thumbnail_image|default:title.poster_image %}" alt="{{ ep.title }}" loading="lazy">
+                </div>
+                <div>
+                    <h3 style="margin: 0 0 0.3rem; font-size: 1.05rem;">
+                        {{ ep.episode_number }}. {{ ep.title }}
+                    </h3>
+                    <p style="margin: 0 0 0.35rem; color: var(--text-secondary); font-size: 0.9rem;">{{ ep.synopsis }}</p>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">{{ ep.duration_minutes }} min</span>
+                </div>
+                <a href="{% url 'playback:player' title.slug %}?episode={{ ep.id }}" class="btn btn-primary">Play Episode</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if related %}
+<section class="container rail-section" style="padding-bottom: 3rem;">
+    <div class="rail-head">
+        <h2>More in Similar Genres</h2>
+    </div>
+    <div class="rail-track">
+        {% for item in related %}
+            {% include "components/title_card.html" with item=item %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

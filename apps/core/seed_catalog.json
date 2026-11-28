@@ -1,0 +1,1482 @@
+[
+  {
+    "slug": "stranger-things",
+    "title": "Stranger Things",
+    "kind": "series",
+    "tagline": "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.",
+    "description": "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.",
+    "maturity_rating": "TV-14",
+    "genres": [
+      "Sci-Fi",
+      "Mystery",
+      "Horror"
+    ],
+    "release_year": 2016,
+    "runtime_minutes": 65,
+    "language": "English",
+    "popularity_score": 99,
+    "is_featured": true,
+    "director": "Duffer Brothers",
+    "cast": [
+      "Winona Ryder",
+      "Caleb McLaughlin",
+      "Finn Wolfhard",
+      "Gaten Matarazzo",
+      "Natalia Dyer"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "title": "Chapter One: The Vanishing of Will Byers",
+        "synopsis": "On his way home from a friend's house, young Will sees something terrifying. Nearby, a sinister secret lurks in the depths of a government lab.",
+        "runtime_minutes": 49
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "title": "Chapter Two: The Weirdo on Maple Street",
+        "synopsis": "Lucas, Mike and Dustin try to talk to the girl they found in the woods. Hopper questions an anxious Joyce about an unsettling phone call.",
+        "runtime_minutes": 56
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "Chapter Three: Holly, Jolly",
+        "synopsis": "An increasingly concerned Nancy looks for Barb and finds out what Jonathan's been up to. Joyce is convinced Will is trying to talk to her.",
+        "runtime_minutes": 52
+      },
+      {
+        "season": 1,
+        "episode": 4,
+        "title": "Chapter Four: The Body",
+        "synopsis": "Refusing to believe Will is dead, Joyce tries to connect with her son. The boys give Eleven a makeover. Nancy and Jonathan form an unlikely alliance.",
+        "runtime_minutes": 51
+      },
+      {
+        "season": 1,
+        "episode": 5,
+        "title": "Chapter Five: The Flea and the Acrobat",
+        "synopsis": "Hopper breaks into the lab while Nancy and Jonathan confront the force that took Will. The boys ask Mr. Clarke how to travel to another dimension.",
+        "runtime_minutes": 53
+      },
+      {
+        "season": 1,
+        "episode": 6,
+        "title": "Chapter Six: The Monster",
+        "synopsis": "A frantic Jonathan looks for Nancy in the darkness, but Steve's looking for her, too. Hopper and Joyce uncover the truth about the lab's experiments.",
+        "runtime_minutes": 47
+      },
+      {
+        "season": 1,
+        "episode": 7,
+        "title": "Chapter Seven: The Bathtub",
+        "synopsis": "Eleven struggles to reach Will, while Lucas warns that \"the bad men are coming.\" Nancy and Jonathan show the police what Jonathan caught on camera.",
+        "runtime_minutes": 42
+      },
+      {
+        "season": 1,
+        "episode": 8,
+        "title": "Chapter Eight: The Upside Down",
+        "synopsis": "Dr. Brenner holds Hopper and Joyce for questioning while the boys wait with Eleven in the gym. Back at Will's, Nancy and Jonathan prepare for battle.",
+        "runtime_minutes": 55
+      },
+      {
+        "season": 2,
+        "episode": 1,
+        "title": "Chapter One: MADMAX",
+        "synopsis": "As the town preps for Halloween, a high-scoring rival shakes things up at the arcade, and a skeptical Hopper inspects a field of rotting pumpkins.",
+        "runtime_minutes": 48
+      },
+      {
+        "season": 2,
+        "episode": 2,
+        "title": "Chapter Two: Trick or Treat, Freak",
+        "synopsis": "After Will sees something terrible on trick-or-treat night, Mike wonders whether Eleven's still out there. Nancy wrestles with the truth about Barb.",
+        "runtime_minutes": 56
+      },
+      {
+        "season": 2,
+        "episode": 3,
+        "title": "Chapter Three: The Pollywog",
+        "synopsis": "Dustin adopts a strange new pet, and Eleven grows increasingly impatient. A well-meaning Bob urges Will to stand up to his fears.",
+        "runtime_minutes": 51
+      },
+      {
+        "season": 2,
+        "episode": 4,
+        "title": "Chapter Four: Will the Wise",
+        "synopsis": "An ailing Will opens up to Joyce -- with disturbing results. While Hopper digs for the truth, Eleven unearths a surprising discovery.",
+        "runtime_minutes": 46
+      }
+    ]
+  },
+  {
+    "slug": "squid-game",
+    "title": "Squid Game",
+    "kind": "series",
+    "tagline": "Hundreds of cash-strapped players accept a strange invitation to compete in children's games.",
+    "description": "Hundreds of cash-strapped players accept a strange invitation to compete in children's games. Inside, a tempting prize awaits — with deadly high stakes.",
+    "maturity_rating": "TV-MA",
+    "genres": [
+      "Thriller",
+      "Drama",
+      "Action"
+    ],
+    "release_year": 2021,
+    "runtime_minutes": 59,
+    "language": "Korean",
+    "popularity_score": 98,
+    "is_featured": true,
+    "director": "Hwang Dong-hyuk",
+    "cast": [
+      "Lee Jung Jae",
+      "Wi Ha Joon",
+      "Lee Byung Hun",
+      "Park Hae Soo",
+      "Jung Ho Yun"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "title": "Red Light, Green Light",
+        "synopsis": "Hoping to win easy money, a broke and desperate Gi-hun agrees to take part in an enigmatic game. Not long into the first round, unforeseen horrors unfold.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "title": "Hell",
+        "synopsis": "Split on whether to continue or quit, the group holds a vote. But their realities in the outside world may prove to be just as unforgiving as the game.",
+        "runtime_minutes": 63
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "The Man with the Umbrella",
+        "synopsis": "A few players enter the next round — which promises equal doses of sweet and deadly — with hidden advantages. Meanwhile, Jun-ho sneaks his way inside.",
+        "runtime_minutes": 54
+      },
+      {
+        "season": 1,
+        "episode": 4,
+        "title": "Stick to the Team",
+        "synopsis": "As alliances form among the players, no one is safe in the dorm after lights-out. The third game challenges Gi-hun's team to think strategically.",
+        "runtime_minutes": 55
+      },
+      {
+        "season": 1,
+        "episode": 5,
+        "title": "A Fair World",
+        "synopsis": "Gi-hun and his team take turns keeping guard through the night. The masked men encounter trouble with their co-conspirators.",
+        "runtime_minutes": 52
+      },
+      {
+        "season": 1,
+        "episode": 6,
+        "title": "Gganbu",
+        "synopsis": "Players pair off for the fourth game. Gi-hun grapples with a moral dilemma, Sang-woo chooses self-preservation and Sae-byeok shares her untold story.",
+        "runtime_minutes": 62
+      },
+      {
+        "season": 1,
+        "episode": 7,
+        "title": "VIPS",
+        "synopsis": "The Masked Leader welcomes VIP guests to the facility for a front-row viewing of the show. In the fifth game, some players crack under pressure.",
+        "runtime_minutes": 58
+      },
+      {
+        "season": 1,
+        "episode": 8,
+        "title": "Front Man",
+        "synopsis": "Ahead of the last round, distrust and disgust run deep among the finalists. Jun-ho makes a getaway, determined to expose the game's dirty secrets.",
+        "runtime_minutes": 32
+      },
+      {
+        "season": 1,
+        "episode": 9,
+        "title": "One Lucky Day",
+        "synopsis": "The final round presents another cruel test — but this time, how it ends depends on just one player. The game's creator steps out of the shadows.",
+        "runtime_minutes": 55
+      },
+      {
+        "season": 2,
+        "episode": 1,
+        "title": "Bread and Lottery",
+        "synopsis": "A vengeful Gi-hun makes a U-turn at the airport. Later, in his hideout, he intensifies his search for the elusive recruiter who is seeking new players.",
+        "runtime_minutes": 65
+      },
+      {
+        "season": 2,
+        "episode": 2,
+        "title": "Halloween Party",
+        "synopsis": "Gi-hun finally gets hold of an invitation, marked for Halloween day. In a tense moment facing Jun-ho, they reveal their truths to each other.",
+        "runtime_minutes": 52
+      },
+      {
+        "season": 2,
+        "episode": 3,
+        "title": "001",
+        "synopsis": "New players gather for a chance to win 45.6 billion won. After an intense first round, the survivors' fates hang in the balance — down to one final vote.",
+        "runtime_minutes": 62
+      }
+    ]
+  },
+  {
+    "slug": "la-casa-de-papel",
+    "title": "Money Heist",
+    "kind": "series",
+    "tagline": "A group of very peculiar robbers have assaulted the Factory of Moneda and Timbre to carry out the most perfect robbery in the history of Spain and taking home 2,400 million euros.",
+    "description": "A group of very peculiar robbers have assaulted the Factory of Moneda and Timbre to carry out the most perfect robbery in the history of Spain and taking home 2,400 million euros.",
+    "maturity_rating": "TV-MA",
+    "genres": [
+      "Crime",
+      "Thriller",
+      "Action"
+    ],
+    "release_year": 2017,
+    "runtime_minutes": 60,
+    "language": "Spanish",
+    "popularity_score": 97,
+    "is_featured": true,
+    "director": "Álex Pina",
+    "cast": [
+      "Darko Peric",
+      "Jaime Lorente",
+      "Miguel Herrán",
+      "Úrsula Corberó",
+      "Álvaro Morte"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "title": "Efectuar lo acordado",
+        "synopsis": "The professor recruits Tokio and 7 other criminals for a grand heist, targeting the Royal Mint of Spain.",
+        "runtime_minutes": 75
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "title": "Imprudencias letales",
+        "synopsis": "Hostage negotiator Raquel makes initial contact with the Professor. One of the hostages is a crucial part of the thieves' plans.",
+        "runtime_minutes": 75
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "Errar al disparar",
+        "synopsis": "A new step of the robbers will lead the police to act more quickly. Inspector Murillo will not hesitate to give the green light against the Dalís who will go outside of the FNMT. How many lives will the biggest heist in history take?",
+        "runtime_minutes": 75
+      },
+      {
+        "season": 1,
+        "episode": 4,
+        "title": "Caballo de Troya",
+        "synopsis": "Sub-Inspector Ángel will be one of the policemen who will set foot inside the National Currency and Stamp Factory, but also, Suarez, the head of the GEOs, will try to camouflage himself among the other hostages. Will they succeed?",
+        "runtime_minutes": 75
+      },
+      {
+        "season": 1,
+        "episode": 5,
+        "title": "El día de la marmota",
+        "synopsis": "The biggest robbery in history also has loose ends and The Professor never thought he was in such a difficult situation. Raquel will travel to the origin of the plan and find an important clue. Will they discover The Professor?",
+        "runtime_minutes": 75
+      },
+      {
+        "season": 1,
+        "episode": 6,
+        "title": "La cálida Guerra Fría",
+        "synopsis": "The problems inside and outside the National Currency and Stamp Factory are growing. The biggest robbery in history does not allow any mistakes and each time, the tension and fear is rising. What opportunities are there for everything to go well?",
+        "runtime_minutes": 75
+      },
+      {
+        "season": 1,
+        "episode": 7,
+        "title": "Refrigerada inestabilidad",
+        "synopsis": "A new police plan will make Raquel enter the National Factory of Currency and Stamp, right at the core of the biggest heist in history. Berlin, will be responsible for being the most extravagant host that the inspector has ever seen. What is their plan?",
+        "runtime_minutes": 75
+      },
+      {
+        "season": 1,
+        "episode": 8,
+        "title": "Tú lo has buscado",
+        "synopsis": "Inside the National Factory of Currency and Stamp a rebellion between hostages and robbers is unleashed; an explosion lets some hostages escape and an immense shootout between the police and the robbers is happening. Will it be the end of the biggest heist in history?",
+        "runtime_minutes": 75
+      },
+      {
+        "season": 1,
+        "episode": 9,
+        "title": "El que la sigue la consigue",
+        "synopsis": "The Professor discovers that Rachel's mother knows that he is the mastermind of the robbery and the police finally enters the factory. Will they capture the robbers?",
+        "runtime_minutes": 75
+      },
+      {
+        "season": 1,
+        "episode": 10,
+        "title": "Se acabaron las máscaras",
+        "synopsis": "The police finds the house where The Professor has planned everything. Tokyo and Berlin are fighting about how to proceed.",
+        "runtime_minutes": 75
+      },
+      {
+        "season": 1,
+        "episode": 11,
+        "title": "La cabeza del plan",
+        "synopsis": "Tokyo is questioned by the police. The Professor and Raquel's ex-husband are getting into a fight.",
+        "runtime_minutes": 75
+      },
+      {
+        "season": 1,
+        "episode": 12,
+        "title": "Cuestión de eficacia",
+        "synopsis": "The hostages are trying to execute an outbreak, while things are escalating between the robbers. Will The Professor make his call in time?",
+        "runtime_minutes": 75
+      }
+    ]
+  },
+  {
+    "slug": "wednesday",
+    "title": "Wednesday",
+    "kind": "series",
+    "tagline": "Smart, sarcastic and a little dead inside, Wednesday Addams investigates a murder spree while making new friends — and foes — at Nevermore Academy.",
+    "description": "Smart, sarcastic and a little dead inside, Wednesday Addams investigates a murder spree while making new friends — and foes — at Nevermore Academy.",
+    "maturity_rating": "TV-14",
+    "genres": [
+      "Mystery",
+      "Comedy",
+      "Fantasy"
+    ],
+    "release_year": 2022,
+    "runtime_minutes": 54,
+    "language": "English",
+    "popularity_score": 96,
+    "is_featured": true,
+    "director": "Alfred Gough",
+    "cast": [
+      "Jenna Ortega",
+      "Hunter Doohan",
+      "Georgie Farmer",
+      "Emma Myers",
+      "Joy Sunday"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "title": "Chapter I: Wednesday's Child Is Full of Woe",
+        "synopsis": "When a deliciously wicked prank gets Wednesday expelled, her parents ship her off to Nevermore Academy, the boarding school where they fell in love.",
+        "runtime_minutes": 59
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "title": "Chapter II: Woe Is the Loneliest Number",
+        "synopsis": "The sheriff questions Wednesday about the night's strange happenings. Later, Wednesday faces off against a fierce rival in the cutthroat Poe Cup race.",
+        "runtime_minutes": 48
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "Chapter III: Friend or Woe",
+        "synopsis": "Wednesday stumbles on a secret society. During Outreach Day, Nevermore's outcasts mingle with Jericho's normies in Pilgrim World. Fudge, anyone?",
+        "runtime_minutes": 48
+      },
+      {
+        "season": 1,
+        "episode": 4,
+        "title": "Chapter IV: Woe What a Night",
+        "synopsis": "Wednesday asks Xavier to the Rave'N dance, sparking Tyler's jealousy — but Thing's got something up his sleeve. Meanwhile, Eugene stakes out the cave.",
+        "runtime_minutes": 49
+      },
+      {
+        "season": 1,
+        "episode": 5,
+        "title": "Chapter V: You Reap What You Woe",
+        "synopsis": "During Parents Weekend, Wednesday digs into her family's past — and accidentally gets her dad arrested. Enid feels the pressure to \"wolf out.\"",
+        "runtime_minutes": 52
+      },
+      {
+        "season": 1,
+        "episode": 6,
+        "title": "Chapter VI: Quid Pro Woe",
+        "synopsis": "Wednesday's friends throw her a surprise birthday party. They mean well... but she'd much rather mark the miserable occasion by solving the murders.",
+        "runtime_minutes": 50
+      },
+      {
+        "season": 1,
+        "episode": 7,
+        "title": "Chapter VII: If You Don't Woe Me by Now",
+        "synopsis": "Kooky Uncle Fester pays a visit and shares his theory about the monster. Wednesday begrudgingly agrees to a date with Tyler at Crackstone's crypt.",
+        "runtime_minutes": 47
+      },
+      {
+        "season": 1,
+        "episode": 8,
+        "title": "Chapter VIII: A Murder of Woes",
+        "synopsis": "Wednesday lands in trouble with Principal Weems, but that's just the start of her problems. To fight an ancient evil, she'll need all her friends' help.",
+        "runtime_minutes": 52
+      },
+      {
+        "season": 2,
+        "episode": 1,
+        "title": "Chapter I: Here We Woe Again",
+        "synopsis": "After a productive summer break, Wednesday returns to Nevermore as a grudging campus celebrity — and the target of a dangerous stalker.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 2,
+        "title": "Chapter II: The Devil You Woe",
+        "synopsis": "Chaos reigns on campus as Nevermore celebrates its annual Prank Day. Wednesday confronts an old enemy and gains an unwanted ally.",
+        "runtime_minutes": 61
+      },
+      {
+        "season": 2,
+        "episode": 3,
+        "title": "Chapter III: Call of the Woe",
+        "synopsis": "Stripped of both her ability and Goody's book, Wednesday is forced to do some old-fashioned detective work on a school camping trip.",
+        "runtime_minutes": 59
+      },
+      {
+        "season": 2,
+        "episode": 4,
+        "title": "Chapter IV: If These Woes Could Talk",
+        "synopsis": "It's an Addams family investigation as Fester and Thing commit themselves to Wednesday's case. Trying to conceal one secret, Bianca stumbles on another.",
+        "runtime_minutes": 60
+      }
+    ]
+  },
+  {
+    "slug": "dark",
+    "title": "Dark",
+    "kind": "series",
+    "tagline": "A family saga with a supernatural twist, Dark is set in a German town in present day where the disappearance of two young children exposes the double lives and fractured relationsh.",
+    "description": "A family saga with a supernatural twist, Dark is set in a German town in present day where the disappearance of two young children exposes the double lives and fractured relationships among four families.",
+    "maturity_rating": "TV-MA",
+    "genres": [
+      "Sci-Fi",
+      "Mystery",
+      "Thriller"
+    ],
+    "release_year": 2017,
+    "runtime_minutes": 56,
+    "language": "German",
+    "popularity_score": 95,
+    "is_featured": false,
+    "director": "Baran bo Odar",
+    "cast": [
+      "Louis Hofmann",
+      "Karoline Eichhorn",
+      "Stephan Kampwirth",
+      "Maja Schöne",
+      "Lisa Vicari"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "title": "Geheimnisse",
+        "synopsis": "In 2019, a local boy's disappearance stokes fear in the residents of Winden, a small German town with a strange and tragic history.",
+        "runtime_minutes": 52
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "title": "Lügen",
+        "synopsis": "When a grim discovery leaves the police baffled, Ulrich seeks a search warrant for the power plant. A mysterious stranger checks into the hotel.",
+        "runtime_minutes": 45
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "Gestern und Heute",
+        "synopsis": "It's 1986, and Ulrich's brother, Mads, has been missing for a month. Confusion reigns as past and present intertwine.",
+        "runtime_minutes": 46
+      },
+      {
+        "season": 1,
+        "episode": 4,
+        "title": "Doppelleben",
+        "synopsis": "Bizarre occurrences give Charlotte a sense of déjà vu, and she suspects Peter is hiding something. Franziska snaps when Magnus confronts her.",
+        "runtime_minutes": 48
+      },
+      {
+        "season": 1,
+        "episode": 5,
+        "title": "Wahrheiten",
+        "synopsis": "Hannah takes her obsession with Ulrich too far. The stranger asks Regina to deliver an important package. Martha is torn between Jonas and Bartosz.",
+        "runtime_minutes": 46
+      },
+      {
+        "season": 1,
+        "episode": 6,
+        "title": "Sic Mundus Creatus Est",
+        "synopsis": "Ulrich looks to the past for answers and dredges up disturbing family secrets. Armed with new tools, Jonas probes the cave's murky depths.",
+        "runtime_minutes": 51
+      },
+      {
+        "season": 1,
+        "episode": 7,
+        "title": "Kreuzwege",
+        "synopsis": "Ulrich questions a frail and frightened Helge in the nursing home. Jonas searches for Mikkel, but the stranger warns him about meddling with the past.",
+        "runtime_minutes": 52
+      },
+      {
+        "season": 1,
+        "episode": 8,
+        "title": "Was man sät, das wird man ernten",
+        "synopsis": "In 1953, the disfigured bodies of two boys are exhumed at a construction site, the future location of Winden's nuclear power plant.",
+        "runtime_minutes": 50
+      },
+      {
+        "season": 1,
+        "episode": 9,
+        "title": "Alles ist jetzt",
+        "synopsis": "Ulrich runs afoul of the law, Helge tries to dodge Egon Tiedemann, Claudia harnesses the cave's powers, and Katharina lashes out at Hannah.",
+        "runtime_minutes": 55
+      },
+      {
+        "season": 1,
+        "episode": 10,
+        "title": "Alpha und Omega",
+        "synopsis": "Peter gets a shock. Jonas learns the truth about his family, but there are more surprises still to come. Helge makes a sacrifice.",
+        "runtime_minutes": 57
+      },
+      {
+        "season": 2,
+        "episode": 1,
+        "title": "Anfänge und Enden",
+        "synopsis": "Six months after the disappearances, the police form a task force. In 2052, Jonas learns that most of Winden perished in an apocalyptic event.",
+        "runtime_minutes": 54
+      },
+      {
+        "season": 2,
+        "episode": 2,
+        "title": "Dunkle Materie",
+        "synopsis": "Clausen and Charlotte interview Regina. The Stranger takes Hannah to 1987, where Claudia has an unnerving encounter and Egon visits an old nemesis.",
+        "runtime_minutes": 55
+      }
+    ]
+  },
+  {
+    "slug": "breaking-bad",
+    "title": "Breaking Bad",
+    "kind": "series",
+    "tagline": "Breaking Bad follows protagonist Walter White, a chemistry teacher who lives in New Mexico with his wife and teenage son who has cerebral palsy.",
+    "description": "Breaking Bad follows protagonist Walter White, a chemistry teacher who lives in New Mexico with his wife and teenage son who has cerebral palsy. White is diagnosed with Stage III cancer and given a prognosis of two years left to live. With a new sense of fearlessness based on his medical prognosis, and a desire to secure his family's financial security, White chooses to enter a dangerous world of drugs and crime and ascends to power in this world. The series explores how a fatal diagnosis such as White's releases a typical man from the daily concerns and constraints of normal society and follows his transformation from mild family man to a kingpin of the drug trade.",
+    "maturity_rating": "TV-MA",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "release_year": 2008,
+    "runtime_minutes": 60,
+    "language": "English",
+    "popularity_score": 99,
+    "is_featured": true,
+    "director": "Vince Gilligan",
+    "cast": [
+      "Bryan Cranston",
+      "Aaron Paul",
+      "Anna Gunn",
+      "RJ Mitte",
+      "Dean Norris"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "title": "Pilot",
+        "synopsis": "A high-school chemistry teacher (Bryan Cranston) is diagnosed with a deadly cancer, so he puts his expertise to use and teams with an ex-student (Aaron Paul) to manufacture top-grade crystal meth in hopes of providing for his family after he's gone.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "title": "Cat's in the Bag...",
+        "synopsis": "After the accident in the desert, Walter and Jesse need to dispose of the unfortunate mess in their rolling lab of an RV, and Skyler begins to suspect that Walter and Jesse are involved in some mysterious goings-on.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "...and the Bag's in the River",
+        "synopsis": "Walter and Jesse fight about the latter's drug use, so he leaves, forcing Walter to deal with their captive, Krazy-8 (Max Arciniega); Hank uses scared-straight tactics with Walter Jr. when his aunt suspects he's smoking pot; Skyler is furious when Walter stays away from home.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 4,
+        "title": "Cancer Man",
+        "synopsis": "Walter announces to the family that he has cancer; the DEA believes there is a new big-time player in the Albuquerque drug business; a depressed Walter takes his anger out on a worthy recipient; Jesse pays a surprise visit to his parents' house.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 5,
+        "title": "Gray Matter",
+        "synopsis": "At a birthday party for a successful former science colleague, Walter is offered a job; Jesse tries gaining legitimate employment but winds up back cooking meth, and an inferior kind at that; Skyler assembles the family for an intervention to get Walter to agree to chemotherapy, but he's concerned about quality-of-life issues and their financial difficulties.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 6,
+        "title": "Crazy Handful of Nothin'",
+        "synopsis": "Walter, in the throes of his chemotherapy treatment and needing money more than ever, agrees to cook more crystal meth with Jesse; Skinny Pete hooks Jesse up with an important new contact, while the DEA intensifies its investigation of Albuquerque's new drug kingpin.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 7,
+        "title": "A No-Rough-Stuff-Type Deal",
+        "synopsis": "Walter and Jesse do business with a new partner-in-crime, but immediately run into \"production problems,\" which necessitates a nearly impossible mission to knock off a chemical-supply house. Meanwhile, Marie throws a baby shower for Skyler and presents her with an unusual gift that shows a different side of the aunt-to-be.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 1,
+        "title": "Seven Thirty-Seven",
+        "synopsis": "Season 2 kicks off with Walt and Jesse once again bearing witness to Tuco's incendiary disposition, which leads them to the conclusion that it's time to put an end to their business dealings with him. But the question is how. Meanwhile, Hank serves as a go-between for estranged sisters Skyler and Marie.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 2,
+        "title": "Grilled",
+        "synopsis": "Trying to dissociate themselves from the volatile Tuco takes a bad turn when Walt and Jesse get trapped with the dealer, and Skyler, worried about her missing husband, receives comfort from her sister and brother-in-law. Hank, meanwhile, pays a business call on Jesse's mother.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 3,
+        "title": "Bit by a Dead Bee",
+        "synopsis": "Walt and Jesse attempt to cover their tracks and distance themselves from Tuco, but they soon find that business is taking a hit along with their financial situation. Meanwhile, Hank and his DEA investigation into the meth ring get a major break that just might put Walt and Jesse in their crosshairs.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 4,
+        "title": "Down",
+        "synopsis": "Despite Walt's attempt to reconnect with the family, a suspicious Skyler keeps him at arm's length and worries about what he's been up to while he's been away from the house; Jesse finds himself on the streets once again and struggles to improve his lot in life.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 5,
+        "title": "Breakage",
+        "synopsis": "Hank deals with some lingering aftereffects from his confrontation with Tuco; bills are piling up at the White house and tensions are beginning to run high; Jesse organizes a crew of dealers to take their product to the streets.",
+        "runtime_minutes": 60
+      }
+    ]
+  },
+  {
+    "slug": "peaky-blinders",
+    "title": "Peaky Blinders",
+    "kind": "series",
+    "tagline": "An epic gangster drama set in the lawless streets of 1920s Birmingham.",
+    "description": "An epic gangster drama set in the lawless streets of 1920s Birmingham.",
+    "maturity_rating": "TV-MA",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "release_year": 2013,
+    "runtime_minutes": 61,
+    "language": "English",
+    "popularity_score": 94,
+    "is_featured": false,
+    "director": "Steven Knight",
+    "cast": [
+      "Cillian Murphy",
+      "Sophie Rundle",
+      "Paul Anderson",
+      "Harry Kirton",
+      "Helen McCrory"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "title": "Episode 1",
+        "synopsis": "Birmingham, 1919. Thomas Shelby controls the Peaky Blinders, one of the city's most feared criminal organisations, but his ambitions go beyond running the streets.When a crate of guns goes missing, Thomas recognises an opportunity to move up in the world.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "title": "Episode 2",
+        "synopsis": "Birmingham, 1919. Thomas Shelby controls the Peaky Blinders, one of the city's most feared criminal organisations, but his ambitions go beyond running the streets.Thomas fixes a horserace, provoking the ire of local kingpin Billy Kimber. He also starts a war with gypsy family the Lees. Meanwhile, Inspector Campbell carries out a vicious raid of Small Heath in search of the stolen guns.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "Episode 3",
+        "synopsis": "Thomas Shelby plans to go to Cheltenham races in order to get closer to Billy Kimber. Knowing the gangster's appetite for beautiful women, Thomas invites Grace to accompany him.Meanwhile some IRA sympathisers approach Thomas with an offer to buy the stolen guns.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 4,
+        "title": "Episode 4",
+        "synopsis": "Thomas Shelby's war with the Lee family of gypsies escalates and Campbell puts further pressure on him to deliver the stolen guns. Meanwhile, Thomas's brother John plans to marry a former prostitute, but Thomas suspects that she's still on the game.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 5,
+        "title": "Episode 5",
+        "synopsis": "Thomas Shelby has to deal with an IRA chief who has come to Small Heath to avenge his cousin's death. Meanwhile, Campbell gets closer to the stolen guns, and Grace has to decide whether her loyalties lie with him or with Thomas.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 6,
+        "title": "Episode 6",
+        "synopsis": "As Thomas Shelby prepares to oust Billy Kimber, hidden secrets are revealed and the family have to face up to the problems that have divided them. Meanwhile, Campbell, obsessed with taking down the Peaky Blinders, unleashes one last plan to destroy them.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 1,
+        "title": "Episode 1",
+        "synopsis": "As the 1920s begin to roar, business is booming for the Peaky Blinders gang. Tommy Shelby starts to expand his legal and illegal operations, with an eye on the racetracks of the south. Meanwhile, an enemy from Tommy's past returns to Birmingham.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 2,
+        "title": "Episode 2",
+        "synopsis": "Tommy offers to help Polly by searching for her children, who long ago were taken from her. In London, Tommy risks his life by meeting enigmatic leader Alfie Solomons. Meanwhile Arthur continues to feel the devastating effects of the Great War.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 3,
+        "title": "Episode 3",
+        "synopsis": "Tommy hatches a plan to take control of the southern racecourses. He also meets the aristocratic May Carleton and sees an opportunity to move up in the world. Meanwhile both Major Campbell and London gangster Darby Sabini plan Tommy's downfall.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 4,
+        "title": "Episode 4",
+        "synopsis": "Tommy finds out exactly what mission Major Campbell is forcing him to undertake. Arthur spearheads a ferocious takeover of London's Eden Club. Meanwhile, Polly's son Michael is welcomed into the business and quickly experiences the dark side of the Peaky Blinders.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 5,
+        "title": "Episode 5",
+        "synopsis": "Tommy is caught by surprise when his powerbase in London is obliterated. As Tommy struggles to save his family and regain the upper hand, May expresses her feelings for him, and he is paid a visit by an old friend.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 6,
+        "title": "Episode 6",
+        "synopsis": "As derby day arrives, Tommy is faced with impossible decisions as he plans to strike back at his enemies and take the family business to another level. Meanwhile, Major Campbell has one final card to play - one that he is certain will bring about Tommy's demise.",
+        "runtime_minutes": 60
+      }
+    ]
+  },
+  {
+    "slug": "the-witcher",
+    "title": "The Witcher",
+    "kind": "series",
+    "tagline": "Based on the best-selling fantasy series, The Witcher is an epic tale of fate and family.",
+    "description": "Based on the best-selling fantasy series, The Witcher is an epic tale of fate and family. Geralt of Rivia, a solitary monster hunter, struggles to find his place in a world where people often prove more wicked than beasts. But when destiny hurtles him toward a powerful sorceress, and a young princess with a dangerous secret, the three must learn to navigate the increasingly volatile Continent together.",
+    "maturity_rating": "TV-MA",
+    "genres": [
+      "Action",
+      "Fantasy",
+      "Adventure"
+    ],
+    "release_year": 2019,
+    "runtime_minutes": 57,
+    "language": "English",
+    "popularity_score": 93,
+    "is_featured": false,
+    "director": "Lauren Schmidt Hissrich",
+    "cast": [
+      "Freya Allan",
+      "Henry Cavill",
+      "Liam Hemsworth",
+      "Anya Chalotra",
+      "Mimî M. Khayisa"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "title": "The End's Beginning",
+        "synopsis": "Hostile townsfolk and a cunning mage greet Geralt in the town of Blaviken. Ciri finds her royal world upended when Nilfgaard sets its sights on Cintra.",
+        "runtime_minutes": 61
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "title": "Four Marks",
+        "synopsis": "Bullied and neglected, Yennefer accidentally finds a means of escape. Geralt's hunt for a so-called devil goes to hell. Ciri seeks safety in numbers.",
+        "runtime_minutes": 61
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "Betrayer Moon",
+        "synopsis": "Geralt takes on another Witcher's unfinished business in a kingdom stalked by a ferocious beast. At a brutal cost, Yennefer forges a magical new future.",
+        "runtime_minutes": 67
+      },
+      {
+        "season": 1,
+        "episode": 4,
+        "title": "Of Banquets, Bastards and Burials",
+        "synopsis": "Against his better judgment, Geralt accompanies Jaskier to a royal ball. Ciri wanders into an enchanted forest. Yennefer tries to protect her charges.",
+        "runtime_minutes": 62
+      },
+      {
+        "season": 1,
+        "episode": 5,
+        "title": "Bottled Appetites",
+        "synopsis": "Heedless of warnings, Yennefer looks for a cure to restore what she's lost. Geralt inadvertently puts Jaskier in peril. The search for Ciri intensifies.",
+        "runtime_minutes": 59
+      },
+      {
+        "season": 1,
+        "episode": 6,
+        "title": "Rare Species",
+        "synopsis": "A mysterious man tries to entice Geralt to join a hunt for a rampaging dragon, a quest that attracts a familiar face. Ciri questions who she can trust.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 7,
+        "title": "Before a Fall",
+        "synopsis": "With the Continent at risk from Nilfgaard's rising power, Yennefer revisits her past, while Geralt reconsiders his obligation to the Law of Surprise.",
+        "runtime_minutes": 47
+      },
+      {
+        "season": 1,
+        "episode": 8,
+        "title": "Much More",
+        "synopsis": "A terrifying pack of foes lays Geralt low. Yennefer and her fellow mages prepare to fight back. A shaken Ciri depends on the kindness of a stranger.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 1,
+        "title": "A Grain of Truth",
+        "synopsis": "Geralt sets off with Ciri on a journey that leads him to an old friend. After the Battle of Sodden, Tissaia shows no mercy in her search for information.",
+        "runtime_minutes": 63
+      },
+      {
+        "season": 2,
+        "episode": 2,
+        "title": "Kaer Morhen",
+        "synopsis": "Seeking a safe place for Ciri, Geralt heads for home, but danger lurks everywhere — even Kaer Morhen. Yennefer's dreams could be the key to her freedom.",
+        "runtime_minutes": 58
+      },
+      {
+        "season": 2,
+        "episode": 3,
+        "title": "What Is Lost",
+        "synopsis": "Impatient with Geralt's methods, Ciri braves major obstacles to prove her mettle. Scheming and suspicion among the Brotherhood make Yennefer a target.",
+        "runtime_minutes": 59
+      },
+      {
+        "season": 2,
+        "episode": 4,
+        "title": "Redanian Intelligence",
+        "synopsis": "A guest at Kaer Morhen extends a guiding hand to Ciri — and an invitation to Geralt. On the run in Redania, Yennefer seeks safety below ground.",
+        "runtime_minutes": 55
+      }
+    ]
+  },
+  {
+    "slug": "black-mirror",
+    "title": "Black Mirror",
+    "kind": "series",
+    "tagline": "Over the last ten years, technology has transformed almost every aspect of our lives before we've had time to stop and question it.",
+    "description": "Over the last ten years, technology has transformed almost every aspect of our lives before we've had time to stop and question it. In every home; on every desk; in every palm - a plasma screen; a monitor; a smartphone--a black mirror of our 21st Century existence. Black Mirror is a contemporary British re-working of The Twilight Zone with stories that tap into the collective unease about our modern world.",
+    "maturity_rating": "TV-MA",
+    "genres": [
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "release_year": 2011,
+    "runtime_minutes": 62,
+    "language": "English",
+    "popularity_score": 92,
+    "is_featured": false,
+    "director": "Charlie Brooker",
+    "cast": [
+      "Ensemble Cast"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "title": "The National Anthem",
+        "synopsis": "Prime Minister Michael Callow faces a huge and shocking dilemma when Princess Susannah, a much-loved member of the Royal Family, is kidnapped.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "title": "Fifteen Million Merits",
+        "synopsis": "In the near future, everyone is confined to a life of strange physical drudgery. The only way to escape is to enter the 'Hot Shot' talent show and pray you can impress the judges.",
+        "runtime_minutes": 90
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "The Entire History of You",
+        "synopsis": "A jealous husband, Liam Foxwell, suspects that his wife was involved with another man. Thanks to an implant that lets anyone play memories back as long and as often as they want, he sets out to confirm his suspicions.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 1,
+        "title": "Be Right Back",
+        "synopsis": "When a man named Ash dies, his girlfriend Martha is grief-stricken... until a friend directs her to a service that can create an AI programmed with Ash's online personality. Eventually the software offers Martha a new improvement: a physical body for it to occupy.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 2,
+        "title": "White Bear",
+        "synopsis": "A woman, Victoria, wakes up with amnesia and a fellow survivor tells her that nine-tenths of the world's population have been turned into photo-taking zombies by a mysterious TV signal. To get to safety, they have to evade the sadistic hunters and destroy the White Bear transmitter. However, Victoria soon realizes that something far more sinister is going on.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 2,
+        "episode": 3,
+        "title": "The Waldo Moment",
+        "synopsis": "An animated blue bear, Waldo, proves surprisingly successful as a third-party candidate. But Jamie Salter, the voice of Waldo, begins to have second thoughts when he learns what the governments of the world intend to use Waldo for.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 3,
+        "episode": 1,
+        "title": "Nosedive",
+        "synopsis": "A woman desperate to boost her social media score hits the jackpot when she's invited to a swanky wedding. But the trip doesn't go as planned.",
+        "runtime_minutes": 63
+      },
+      {
+        "season": 3,
+        "episode": 2,
+        "title": "Playtest",
+        "synopsis": "An American traveler short on cash signs up to test a revolutionary new gaming system, only to discover the thrills are a little too real.",
+        "runtime_minutes": 57
+      },
+      {
+        "season": 3,
+        "episode": 3,
+        "title": "Shut Up and Dance",
+        "synopsis": "After a virus infects his laptop, a teen faces a daunting choice: carry out orders delivered by text message, or risk having intimate secrets exposed.",
+        "runtime_minutes": 52
+      },
+      {
+        "season": 3,
+        "episode": 4,
+        "title": "San Junipero",
+        "synopsis": "In a seaside town in 1987, a shy young woman and an outgoing party girl strike up a powerful bond that seems to defy the laws of space and time.",
+        "runtime_minutes": 61
+      },
+      {
+        "season": 3,
+        "episode": 5,
+        "title": "Men Against Fire",
+        "synopsis": "After his first battle with an elusive enemy, a soldier begins experiencing unfamiliar sensations and strange technical glitches.",
+        "runtime_minutes": 60
+      },
+      {
+        "season": 3,
+        "episode": 6,
+        "title": "Hated in the Nation",
+        "synopsis": "The death of a journalist at the center of a social media firestorm leads a veteran detective and her tech-savvy apprentice to a chilling discovery.",
+        "runtime_minutes": 89
+      }
+    ]
+  },
+  {
+    "slug": "arcane",
+    "title": "Arcane: League of Legends",
+    "kind": "series",
+    "tagline": "Set in utopian Piltover and the oppressed underground of Zaun, the story follows the origins of two iconic League champions — and the power that will tear them apart.",
+    "description": "Set in utopian Piltover and the oppressed underground of Zaun, the story follows the origins of two iconic League champions — and the power that will tear them apart.",
+    "maturity_rating": "PG-13",
+    "genres": [
+      "Animation",
+      "Action",
+      "Sci-Fi"
+    ],
+    "release_year": 2021,
+    "runtime_minutes": 41,
+    "language": "English",
+    "popularity_score": 97,
+    "is_featured": true,
+    "director": "Christian Linke",
+    "cast": [
+      "Kevin Alejandro",
+      "Hailee Steinfeld",
+      "Harry Lloyd",
+      "Toks Olagundoye",
+      "Katie Leung"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": [
+      {
+        "season": 1,
+        "episode": 1,
+        "title": "Welcome to the Playground",
+        "synopsis": "Orphaned sisters Vi and Powder bring trouble to Zaun's underground streets in the wake of a heist in posh Piltover.",
+        "runtime_minutes": 43
+      },
+      {
+        "season": 1,
+        "episode": 2,
+        "title": "Some Mysteries Are Better Left Unsolved",
+        "synopsis": "Idealistic inventor Jayce attempts to harness magic through science — despite his mentor's warnings. Criminal kingpin Silco tests a powerful substance.",
+        "runtime_minutes": 41
+      },
+      {
+        "season": 1,
+        "episode": 3,
+        "title": "The Base Violence Necessary for Change",
+        "synopsis": "An epic showdown between old rivals results in a fateful moment for Zaun. Jayce and Viktor risk it all for their research.",
+        "runtime_minutes": 44
+      },
+      {
+        "season": 1,
+        "episode": 4,
+        "title": "Happy Progress Day!",
+        "synopsis": "With Piltover prospering from their tech, Jayce and Viktor weigh their next move. A familiar face re-emerges from Zaun to wreak havoc.",
+        "runtime_minutes": 41
+      },
+      {
+        "season": 1,
+        "episode": 5,
+        "title": "Everybody Wants to Be My Enemy",
+        "synopsis": "Rogue enforcer Caitlyn tours the undercity to track down Silco. Jayce puts a target on his back trying to root out Piltover corruption.",
+        "runtime_minutes": 41
+      },
+      {
+        "season": 1,
+        "episode": 6,
+        "title": "When These Walls Come Tumbling Down",
+        "synopsis": "An eager protégé undermines his mentor on the council as a magical tech rapidly evolves. With authorities in pursuit, Jinx must face her past.",
+        "runtime_minutes": 42
+      },
+      {
+        "season": 1,
+        "episode": 7,
+        "title": "The Boy Savior",
+        "synopsis": "Caitlyn and Vi meet an ally in Zaun's streets and head into a frenzied battle with a common foe. Viktor makes a dire decision.",
+        "runtime_minutes": 40
+      },
+      {
+        "season": 1,
+        "episode": 8,
+        "title": "Oil and Water",
+        "synopsis": "Disowned heir Mel and her visiting mother trade combat tactics. Caitlyn and Vi forge an unlikely alliance. Jinx undergoes a startling change.",
+        "runtime_minutes": 40
+      },
+      {
+        "season": 1,
+        "episode": 9,
+        "title": "The Monster You Created",
+        "synopsis": "Perilously close to war, the leaders of Piltover and Zaun reach an ultimatum. But a fateful standoff changes both cities forever.",
+        "runtime_minutes": 41
+      },
+      {
+        "season": 2,
+        "episode": 1,
+        "title": "Heavy Is the Crown",
+        "synopsis": "Vi and Caitlyn wrestle with how best to respond in the wake of a terrible tragedy that claims lives — and escalates tensions between the twin cities.",
+        "runtime_minutes": 40
+      },
+      {
+        "season": 2,
+        "episode": 2,
+        "title": "Watch It All Burn",
+        "synopsis": "With Piltover ready for war, the Undercity weighs its options. Jinx lies low and plots her next move. A pivotal conversation takes place.",
+        "runtime_minutes": 39
+      },
+      {
+        "season": 2,
+        "episode": 3,
+        "title": "Finally Got the Name Right",
+        "synopsis": "Caitlyn doubles down on her hunt for Jinx. Ambessa accepts a fateful meeting. Changes in Zaun lead to a shocking discovery.",
+        "runtime_minutes": 40
+      }
+    ]
+  },
+  {
+    "slug": "inception",
+    "title": "Inception",
+    "kind": "film",
+    "tagline": "2010 film by Christopher Nolan",
+    "description": "Inception is a 2010 science fiction heist film written and directed by Christopher Nolan, who also produced it with his wife Emma Thomas. The film stars Leonardo DiCaprio as a professional thief who steals information by infiltrating his targets' subconscious. He is offered a chance to have his criminal history erased as payment for implanting an idea into a target's subconscious. The ensemble cast includes Ken Watanabe, Joseph Gordon-Levitt, Marion Cotillard, Elliot Page, Tom Hardy, Cillian Murphy, Tom Berenger, Dileep Rao, and Michael Caine.",
+    "maturity_rating": "PG-13",
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Thriller"
+    ],
+    "release_year": 2010,
+    "runtime_minutes": 148,
+    "language": "English",
+    "popularity_score": 98,
+    "is_featured": true,
+    "director": "Christopher Nolan",
+    "cast": [
+      "Leonardo DiCaprio",
+      "Joseph Gordon-Levitt",
+      "Elliot Page"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "interstellar",
+    "title": "Interstellar",
+    "kind": "film",
+    "tagline": "2014 film by Christopher Nolan",
+    "description": "Interstellar is a 2014 epic science fiction drama film directed by Christopher Nolan, who co-wrote the screenplay with his brother, Jonathan Nolan. It features an ensemble cast led by Matthew McConaughey, Anne Hathaway, Jessica Chastain, Bill Irwin, Ellen Burstyn, and Michael Caine. Set in a dystopian future where Earth is suffering from catastrophic blight and famine, the film follows a group of astronauts who travel through space in search of a new home for humanity.",
+    "maturity_rating": "PG-13",
+    "genres": [
+      "Sci-Fi",
+      "Drama"
+    ],
+    "release_year": 2014,
+    "runtime_minutes": 169,
+    "language": "English",
+    "popularity_score": 97,
+    "is_featured": true,
+    "director": "Christopher Nolan",
+    "cast": [
+      "Matthew McConaughey",
+      "Anne Hathaway",
+      "Jessica Chastain"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "the-dark-knight",
+    "title": "The Dark Knight",
+    "kind": "film",
+    "tagline": "2008 film by Christopher Nolan",
+    "description": "The Dark Knight is a 2008 superhero film directed by Christopher Nolan, who co-wrote the screenplay with his brother Jonathan. Based on the DC Comics superhero Batman, it is the sequel to Batman Begins (2005), and the second installment in The Dark Knight trilogy. The plot follows the vigilante Batman, police lieutenant Jim Gordon, and district attorney Harvey Dent, who form an alliance to dismantle organized crime in Gotham City. Their efforts are derailed by the Joker, an anarchistic mastermind who seeks to test how far Batman will go to save the city from chaos. The cast includes Christian Bale, Michael Caine, Heath Ledger, Gary Oldman, Aaron Eckhart, Maggie Gyllenhaal, and Morgan Freeman.",
+    "maturity_rating": "PG-13",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "release_year": 2008,
+    "runtime_minutes": 152,
+    "language": "English",
+    "popularity_score": 99,
+    "is_featured": true,
+    "director": "Christopher Nolan",
+    "cast": [
+      "Christian Bale",
+      "Heath Ledger",
+      "Aaron Eckhart"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "dune",
+    "title": "Dune",
+    "kind": "film",
+    "tagline": "Film by Denis Villeneuve",
+    "description": "Dune is a 2021 American epic space opera film co-produced and directed by Denis Villeneuve, who co-wrote the screenplay with Jon Spaihts and Eric Roth. It is the first of a two-part adaptation of the 1965 novel by Frank Herbert and the first installment in Villeneuve's Dune film trilogy. The cast includes Timothée Chalamet, Rebecca Ferguson, Oscar Isaac, Josh Brolin, Stellan Skarsgård, Dave Bautista, Stephen McKinley Henderson, Zendaya, Chang Chen, Sharon Duncan-Brewster, Charlotte Rampling, Jason Momoa, and Javier Bardem. Set in the distant future, the film follows Paul Atreides (Chalamet) as his family, the aristocratic House Atreides, is thrust into a war for the inhospitable desert planet Arrakis.",
+    "maturity_rating": "PG-13",
+    "genres": [
+      "Sci-Fi",
+      "Adventure",
+      "Drama"
+    ],
+    "release_year": 2021,
+    "runtime_minutes": 155,
+    "language": "English",
+    "popularity_score": 96,
+    "is_featured": true,
+    "director": "Denis Villeneuve",
+    "cast": [
+      "Timothée Chalamet",
+      "Rebecca Ferguson",
+      "Zendaya"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "oppenheimer",
+    "title": "Oppenheimer",
+    "kind": "film",
+    "tagline": "2023 film by Christopher Nolan",
+    "description": "Oppenheimer is a 2023 epic biographical thriller film written, co-produced, and directed by Christopher Nolan. It follows the life of J. Robert Oppenheimer, the American theoretical physicist who led the development of the first nuclear weapons during World War II. Based on the 2005 biography American Prometheus by Kai Bird and Martin J. Sherwin, the film dramatizes Oppenheimer's studies, his direction of the Los Alamos Laboratory and his 1954 security hearing. Cillian Murphy stars as Oppenheimer, alongside an ensemble supporting cast that includes Emily Blunt, Matt Damon, Robert Downey Jr., Florence Pugh, Josh Hartnett, Casey Affleck, Rami Malek, and Kenneth Branagh.",
+    "maturity_rating": "R",
+    "genres": [
+      "Drama",
+      "History"
+    ],
+    "release_year": 2023,
+    "runtime_minutes": 180,
+    "language": "English",
+    "popularity_score": 96,
+    "is_featured": false,
+    "director": "Christopher Nolan",
+    "cast": [
+      "Cillian Murphy",
+      "Emily Blunt",
+      "Robert Downey Jr."
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "spider-man-across-the-spider-verse",
+    "title": "Spider-Man: Across the Spider-Verse",
+    "kind": "film",
+    "tagline": "2023 animated superhero film",
+    "description": "Spider-Man: Across the Spider-Verse is a 2023 American animated superhero film based on the Marvel Comics character Miles Morales / Spider-Man. Directed by Joaquim Dos Santos, Kemp Powers and Justin K. Thompson from a screenplay by the writing team of Phil Lord and Christopher Miller and Dave Callaham, it is the sequel to Spider-Man: Into the Spider-Verse (2018) and the second film in the animated Spider-Verse franchise. Shameik Moore stars as Miles Morales, with Hailee Steinfeld, Brian Tyree Henry, Luna Lauren Velez, Jake Johnson, Jason Schwartzman, Issa Rae, Karan Soni, Shea Whigham, Greta Lee, Daniel Kaluuya, Mahershala Ali, and Oscar Isaac in supporting roles. In the film, Miles goes on an adventure with Gwen Stacy (Steinfeld) across the multiverse, where he meets a team of Spider-People known as the Spider-Society. It was produced by Columbia Pictures and Sony Pictures Animation in association with Marvel Entertainment.",
+    "maturity_rating": "PG",
+    "genres": [
+      "Animation",
+      "Action",
+      "Family"
+    ],
+    "release_year": 2023,
+    "runtime_minutes": 140,
+    "language": "English",
+    "popularity_score": 98,
+    "is_featured": true,
+    "director": "Joaquim Dos Santos",
+    "cast": [
+      "Shameik Moore",
+      "Hailee Steinfeld",
+      "Oscar Isaac"
+    ],
+    "video_file": "videos/cinema-family.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "rrr",
+    "title": "RRR",
+    "kind": "film",
+    "tagline": "2022 Indian film by S. S. Rajamouli",
+    "description": "RRR is a 2022 Indian Telugu-language epic period action drama film directed by S. S. Rajamouli, who co-wrote the screenplay with V. Vijayendra Prasad. Produced by D. V. V. Danayya under DVV Entertainment, the film stars N. T. Rama Rao Jr. and Ram Charan in lead roles. It also features an ensemble cast of Ajay Devgn, Alia Bhatt, Shriya Saran, Samuthirakani, Ray Stevenson, Alison Doody and Olivia Morris in supporting roles. It marks the Telugu film debuts of Devgn, Bhatt, Stevenson, Doody and Morris. The film is a fictionalised tale of two historical freedom fighters, set in the Indian pre-independence era.",
+    "maturity_rating": "PG-13",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "release_year": 2022,
+    "runtime_minutes": 187,
+    "language": "Hindi",
+    "popularity_score": 95,
+    "is_featured": false,
+    "director": "S. S. Rajamouli",
+    "cast": [
+      "N. T. Rama Rao Jr.",
+      "Ram Charan",
+      "Alia Bhatt"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "3-idiots",
+    "title": "3 Idiots",
+    "kind": "film",
+    "tagline": "2009 Indian film by Rajkumar Hirani",
+    "description": "3 Idiots is a 2009 Indian Hindi-language coming-of-age comedy-drama film written, edited and directed by Rajkumar Hirani, co-written by Abhijat Joshi and produced by Vidhu Vinod Chopra. The film stars Aamir Khan, R. Madhavan and Sharman Joshi in the title roles, while Kareena Kapoor, Boman Irani, Mona Singh and Omi Vaidya play supporting roles. Narrated through two parallel timelines, one in the present and the other set ten years earlier, the story follows the friendship of three students at an Indian engineering college and is a satire about the intrinsic paternalism under the Indian education system.",
+    "maturity_rating": "PG",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "release_year": 2009,
+    "runtime_minutes": 170,
+    "language": "Hindi",
+    "popularity_score": 95,
+    "is_featured": false,
+    "director": "Rajkumar Hirani",
+    "cast": [
+      "Aamir Khan",
+      "R. Madhavan",
+      "Sharman Joshi"
+    ],
+    "video_file": "videos/cinema-family.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "parasite",
+    "title": "Parasite",
+    "kind": "film",
+    "tagline": "2019 South Korean film by Bong Joon Ho",
+    "description": "Parasite is a 2019 South Korean black comedy thriller film directed by Bong Joon Ho, who co-wrote the screenplay with Han Jin-won. It stars Song Kang-ho, Lee Sun-kyun, Cho Yeo-jeong, Choi Woo-shik, Park So-dam, Jang Hye-jin, Park Myung-hoon, and Lee Jung-eun. The film follows a poor family who infiltrates the home and life of a wealthy family.",
+    "maturity_rating": "R",
+    "genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "release_year": 2019,
+    "runtime_minutes": 132,
+    "language": "Korean",
+    "popularity_score": 97,
+    "is_featured": false,
+    "director": "Bong Joon-ho",
+    "cast": [
+      "Song Kang-ho",
+      "Lee Sun-kyun",
+      "Cho Yeo-jeong"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "toy-story",
+    "title": "Toy Story",
+    "kind": "film",
+    "tagline": "1995 film by John Lasseter",
+    "description": "Toy Story is a 1995 American animated adventure comedy film directed by John Lasseter, and written by Joss Whedon, Andrew Stanton, Joel Cohen, and Alec Sokolow. The first entirely computer-animated feature film, as well as the first feature film produced by Pixar Animation Studios for Walt Disney Pictures, it stars the voices of Tom Hanks, Tim Allen, Annie Potts, John Ratzenberger, Don Rickles, Wallace Shawn, and Jim Varney. Set in a world in which toys come to life, Toy Story follows an old-fashioned cowboy doll named Woody (Hanks), who becomes jealous that a space cadet action figure, Buzz Lightyear (Allen), is replacing him as the favorite toy of their owner Andy.",
+    "maturity_rating": "G",
+    "genres": [
+      "Animation",
+      "Family",
+      "Comedy"
+    ],
+    "release_year": 1995,
+    "runtime_minutes": 81,
+    "language": "English",
+    "popularity_score": 96,
+    "is_featured": false,
+    "director": "John Lasseter",
+    "cast": [
+      "Tom Hanks",
+      "Tim Allen",
+      "Don Rickles"
+    ],
+    "video_file": "videos/cinema-family.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "paddington",
+    "title": "Paddington",
+    "kind": "film",
+    "tagline": "2014 film by Paul King",
+    "description": "Paddington is a 2014 comedy film written and directed by Paul King. It was developed from a story by King and Hamish McColl, which was based on the stories of the character Paddington Bear created by Michael Bond. Produced by David Heyman, Paddington stars Ben Whishaw as the voice of the title character, with Hugh Bonneville, Sally Hawkins, Julie Walters, Jim Broadbent, Peter Capaldi, and Nicole Kidman in live-action roles. The film follows Paddington, an anthropomorphic bear who migrates from the jungles of \"Darkest Peru\" to the streets of London, where he meets the Brown family, unaware he is being pursued by a taxidermist.",
+    "maturity_rating": "PG",
+    "genres": [
+      "Family",
+      "Comedy"
+    ],
+    "release_year": 2014,
+    "runtime_minutes": 95,
+    "language": "English",
+    "popularity_score": 94,
+    "is_featured": false,
+    "director": "Paul King",
+    "cast": [
+      "Ben Whishaw",
+      "Hugh Bonneville",
+      "Sally Hawkins"
+    ],
+    "video_file": "videos/cinema-family.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "spirited-away",
+    "title": "Spirited Away",
+    "kind": "film",
+    "tagline": "2001 film by Hayao Miyazaki",
+    "description": "Spirited Away is a 2001 Japanese animated fantasy film written and directed by Hayao Miyazaki. It was produced by Toshio Suzuki, animated by Studio Ghibli, and distributed by Toho. The film stars Rumi Hiiragi, alongside Miyu Irino, Mari Natsuki, Takashi Naito, Yasuko Sawaguchi, Tsunehiko Kamijō, Takehiko Ono, and Bunta Sugawara. It follows a young girl named Chihiro \"Sen\" Ogino, who moves to a new neighborhood and inadvertently enters the world of kami. After her parents are turned into pigs by the witch Yubaba, Chihiro takes a job working in Yubaba's bathhouse to find a way to free herself and her parents and return to the human world.",
+    "maturity_rating": "PG",
+    "genres": [
+      "Animation",
+      "Fantasy",
+      "Family"
+    ],
+    "release_year": 2001,
+    "runtime_minutes": 125,
+    "language": "Japanese",
+    "popularity_score": 97,
+    "is_featured": false,
+    "director": "Hayao Miyazaki",
+    "cast": [
+      "Rumi Hiiragi",
+      "Miyu Irino"
+    ],
+    "video_file": "videos/cinema-family.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "the-matrix",
+    "title": "The Matrix",
+    "kind": "film",
+    "tagline": "1999 film by the Wachowskis",
+    "description": "The Matrix is a 1999 science fiction–action film written and directed by the Wachowskis. The first installment in the Matrix film series, it stars Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss, Hugo Weaving, and Joe Pantoliano. The film follows a disillusioned computer hacker Neo (Reeves) who discovers that the life he knows is an elaborate deception created by intelligent machines. He is recruited by underground insurgents Morpheus (Fishburne) and Trinity (Moss), to join the rebellion against the machines.",
+    "maturity_rating": "R",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "release_year": 1999,
+    "runtime_minutes": 136,
+    "language": "English",
+    "popularity_score": 96,
+    "is_featured": false,
+    "director": "The Wachowskis",
+    "cast": [
+      "Keanu Reeves",
+      "Laurence Fishburne",
+      "Carrie-Anne Moss"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": []
+  },
+  {
+    "slug": "avengers-endgame",
+    "title": "Avengers: Endgame",
+    "kind": "film",
+    "tagline": "2019 Marvel Studios film",
+    "description": "Avengers: Endgame is a 2019 American superhero film based on the Marvel Comics superhero team the Avengers. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is the direct sequel to Avengers: Infinity War (2018) and the 22nd film in the Marvel Cinematic Universe (MCU). Directed by Anthony and Joe Russo and written by Christopher Markus and Stephen McFeely, the film features an ensemble cast that includes Robert Downey Jr., Chris Evans, Mark Ruffalo, Chris Hemsworth, Scarlett Johansson, Jeremy Renner, Don Cheadle, Paul Rudd, Brie Larson, Karen Gillan, Danai Gurira, Benedict Wong, Jon Favreau, Bradley Cooper, Gwyneth Paltrow, and Josh Brolin. In the film, the surviving members of the Avengers and their allies attempt to reverse Thanos's actions in Infinity War, which erased half of all life in the universe.",
+    "maturity_rating": "PG-13",
+    "genres": [
+      "Action",
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "release_year": 2019,
+    "runtime_minutes": 181,
+    "language": "English",
+    "popularity_score": 95,
+    "is_featured": false,
+    "director": "Anthony & Joe Russo",
+    "cast": [
+      "Robert Downey Jr.",
+      "Chris Evans",
+      "Scarlett Johansson"
+    ],
+    "video_file": "videos/cinema-action.mp4",
+    "episodes": []
+  }
+]

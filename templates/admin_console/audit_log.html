@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Audit Log — Staff Console{% endblock %}
+{% block content %}
+<section class="container" style="padding: 2.5rem 0 4rem;">
+    <a href="{% url 'staff:dashboard' %}" class="rail-link">&larr; Back to Staff Console</a>
+    <h1 style="margin: 0.4rem 0 1.5rem;">Operational Audit Log</h1>
+    <div class="surface-card" style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr><th>Timestamp</th><th>Actor</th><th>Action</th><th>Target</th><th>Summary</th></tr>
+            </thead>
+            <tbody>
+                {% for ev in page_obj.object_list %}
+                    <tr>
+                        <td>{{ ev.created_at|date:"Y-m-d H:i:s" }}</td>
+                        <td>{{ ev.actor.email|default:"system" }}</td>
+                        <td><code>{{ ev.action }}</code></td>
+                        <td>{{ ev.target_type }}:{{ ev.target_id }}</td>
+                        <td>{{ ev.summary }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5">No audit events recorded yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

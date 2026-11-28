@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}My List &amp; Collections — Aura Cinema{% endblock %}
+{% block content %}
+<section class="container" style="padding: 2.5rem 0 4rem;">
+    <div class="rail-head" style="margin-bottom: 1.5rem;">
+        <div>
+            <span class="eyebrow">{{ active_profile.name|upper }}</span>
+            <h1 style="margin: 0;">My List &amp; Collections</h1>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" data-open-dialog="newCollectionDialog">+ New Collection</button>
+    </div>
+
+    {% if items %}
+        <div class="catalog-grid" style="margin-bottom: 3rem;">
+            {% for entry in items %}
+                {% include "components/title_card.html" with item=entry.title %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="surface-card" style="margin-bottom: 2.5rem;">
+            <h2>Your My List is empty</h2>
+            <p style="color: var(--text-secondary);">Save films and series from anywhere in Aura Cinema to watch later.</p>
+            <a href="{% url 'catalog:browse' %}" class="btn btn-primary">Explore Catalog</a>
+        </div>
+    {% endif %}
+
+    {% if collections %}
+        <h2>Custom Collections</h2>
+        <div class="stacked-form">
+            {% for col in collections %}
+                <div class="surface-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+                        <h3 style="margin: 0;">{{ col.name }} ({{ col.items.count }})</h3>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <form method="post" action="{% url 'watchlist:rename_collection' col.id %}" style="display: flex; gap: 0.35rem;">
+                                {% csrf_token %}
+                                <input type="text" name="name" placeholder="Rename..." style="padding: 0.35rem 0.6rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-primary);">
+                                <button type="submit" class="btn btn-sm btn-surface">Rename</button>
+                            </form>
+                            <form method="post" action="{% url 'watchlist:delete_collection' col.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% if col.items.all %}
+                        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                            {% for ci in col.items.all %}
+                                <a href="{% url 'catalog:detail' ci.title.slug %}" class="aura-pill">{{ ci.title.title }}</a>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p style="color: var(--text-muted); margin: 0;">No titles in this collection yet.</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</section>
+
+<div class="aura-dialog-backdrop" id="newCollectionDialog" hidden role="dialog" aria-modal="true" aria-labelledby="newColTitle">
+    <div class="aura-dialog-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2 id="newColTitle" style="margin: 0;">New Collection</h2>
+            <button type="button" class="toast-close" data-close-dialog aria-label="Close">&times;</button>
+        </div>
+        <form method="post" action="{% url 'watchlist:create_collection' %}" class="stacked-form">
+            {% csrf_token %}
+            <div class="field-group">
+                <label for="colNameInput">Collection Name</label>
+                <input type="text" id="colNameInput" name="name" placeholder="Weekend Sci-Fi Marathon" required>
+            </div>
+            <div style="display: flex; gap: 0.65rem;">
+                <button type="submit" class="btn btn-primary">Create</button>
+                <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

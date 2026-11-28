@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Playing {{ title.title }} — Aura Cinema{% endblock %}
+
+{% block content %}
+<section class="container" style="padding: 1.75rem 0 3.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+        <div>
+            <a href="{% url 'catalog:detail' title.slug %}" class="rail-link">&larr; Back to {{ title.title }}</a>
+            <h1 style="margin: 0.25rem 0 0; font-size: 1.45rem;">
+                {{ title.title }}
+                {% if current_episode %}
+                    <span style="color: var(--text-secondary); font-weight: 400;">
+                        &middot; S{{ current_episode.season.season_number }}E{{ current_episode.episode_number }}: {{ current_episode.title }}
+                    </span>
+                {% endif %}
+            </h1>
+        </div>
+        {% if resume_seconds %}
+            <a href="?{% if current_episode %}episode={{ current_episode.id }}&{% endif %}restart=1" class="btn btn-sm btn-outline">Restart from Beginning</a>
+        {% endif %}
+    </div>
+
+    {% if stream_url %}
+    <div
+        class="player-shell"
+        id="auraPlayerShell"
+        data-progress-url="{% url 'playback:progress' title.slug %}"
+        data-resume="{{ resume_seconds|default:0 }}"
+        data-episode-id="{% if current_episode %}{{ current_episode.id }}{% endif %}"
+        data-next-url="{% if next_episode %}{% url 'playback:player' title.slug %}?episode={{ next_episode.id }}{% endif %}"
+        data-autoplay-next="{{ autoplay_next|yesno:'true,false' }}"
+    >
+        <video
+            id="auraVideo"
+            class="player-video"
+            src="{{ stream_url }}"
+            poster="{% static title.backdrop_image|default:title.poster_image %}"
+            preload="metadata"
+            playsinline
+            controlslist="nodownload"
+        >
+            {% for track in subtitles %}
+                <track
+                    label="{{ track.label }}"
+                    kind="subtitles"
+                    srclang="{{ track.language_code }}"
+                    src="{% url 'playback:subtitle' track.id %}"
+                    {% if track.is_default %}default{% endif %}
+                >
+            {% endfor %}
+        </video>
+
+        <div class="player-overlay-state" id="playerBuffering" hidden>
+            <div>
+                <div class="skeleton-block" style="width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 0.75rem;"></div>
+                <strong>Buffering stream...</strong>
+            </div>
+        </div>
+
+        <div class="player-overlay-state" id="playerError" hidden>
+            <div>
+                <p>Playback encountered a stream error.</p>
+                <button type="button" class="btn btn-primary" id="playerRetryBtn">Retry Stream</button>
+            </div>
+        </div>
+
+        {% if next_episode %}
+        <div class="player-overlay-state" id="nextEpisodePanel" hidden style="place-items: end end; background: transparent; pointer-events: none;">
+            <div class="surface-card" style="pointer-events: auto; max-width: 340px;">
+                <span class="eyebrow">NEXT EPISODE · <span id="nextEpSeconds">5s</span></span>
+                <h3 style="margin: 0 0 0.75rem;">S{{ next_episode.season.season_number }}E{{ next_episode.episode_number }}: {{ next_episode.title }}</h3>
+                <div style="display: flex; gap: 0.5rem;">
+                    <a href="{% url 'playback:player' title.slug %}?episode={{ next_episode.id }}" class="btn btn-sm btn-primary">Play Next</a>
+                    <button type="button" class="btn btn-sm btn-outline" id="cancelNextBtn">Dismiss</button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="player-hud" id="playerHud">
+            <input type="range" id="seekSlider" min="0" max="100" step="0.1" value="0" style="width: 100%; accent-color: var(--accent-primary);" aria-label="Seek timeline">
+            <div class="player-controls-row">
+                <div style="display: flex; align-items: center; gap: 0.65rem;">
+                    <button type="button" class="btn btn-sm btn-primary" id="playBtn" aria-label="Play or pause">Play</button>
+                    <button type="button" class="btn btn-sm btn-surface" id="muteBtn" aria-label="Mute or unmute">Mute</button>
+                    <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.9" style="width: 80px;" aria-label="Volume">
+                    <span id="timeLabel" style="font-size: 0.82rem; font-variant-numeric: tabular-nums;">0:00 / 0:00</span>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                    {% if audio_tracks %}
+                        <select class="aura-pill" aria-label="Audio track" style="background: var(--bg-elevated);">
+                            {% for a in audio_tracks %}
+                                <option value="{{ a.language_code }}">{{ a.label }}</option>
+                            {% endfor %}
+                        </select>
+                    {% endif %}
+                    {% if subtitles %}
+                        <select id="subtitleSelect" class="aura-pill" aria-label="Subtitle track" style="background: var(--bg-elevated);">
+                            <option value="off">Subtitles: Off</option>
+                            {% for t in subtitles %}
+                                <option value="{{ t.language_code }}" {% if t.is_default %}selected{% endif %}>CC: {{ t.label }}</option>
+                            {% endfor %}
+                        </select>
+                    {% endif %}
+                    <select id="speedSelect" class="aura-pill" aria-label="Playback speed" style="background: var(--bg-elevated);">
+                        <option value="0.75">0.75x</option>
+                        <option value="1" selected>1x</option>
+                        <option value="1.25">1.25x</option>
+                        <option value="1.5">1.5x</option>
+                    </select>
+                    <button type="button" class="btn btn-sm btn-surface" id="fullscreenBtn" aria-label="Toggle fullscreen">Fullscreen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if asset %}
+        <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.75rem;">
+            Licensed Media Provenance: {{ asset.get_license_type_display }} ({{ asset.quality_label }}) &middot; Signed URL TTL active.
+        </p>
+    {% endif %}
+    {% else %}
+        <div class="surface-card">
+            <h2>Media source unavailable</h2>
+            <p style="color: var(--text-secondary);">No active media asset is currently registered for this title.</p>
+            <a href="{% url 'catalog:detail' title.slug %}" class="btn btn-primary">Return to Details</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/player.js' %}" defer></script>
+{% endblock %}

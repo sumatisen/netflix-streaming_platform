@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Support Lookup — Staff Console{% endblock %}
+{% block content %}
+<section class="container" style="padding: 2.5rem 0 4rem;">
+    <a href="{% url 'staff:dashboard' %}" class="rail-link">&larr; Back to Staff Console</a>
+    <h1 style="margin: 0.4rem 0 1.25rem;">User &amp; Support Lookup</h1>
+
+    <form method="get" class="surface-card" style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem;">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search account by email..." style="flex: 1; padding: 0.65rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--text-primary);">
+        <button type="submit" class="btn btn-primary">Lookup</button>
+    </form>
+
+    {% if users %}
+        <div class="surface-card" style="margin-bottom: 1.5rem;">
+            <h2 style="margin-top: 0;">Matching Accounts</h2>
+            <table class="data-table">
+                <thead><tr><th>Email</th><th>Username</th><th>Verified</th><th>Provider</th></tr></thead>
+                <tbody>
+                    {% for u in users %}
+                        <tr><td>{{ u.email }}</td><td>{{ u.username }}</td><td>{{ u.email_verified }}</td><td>{{ u.auth_provider }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+    <div class="surface-card">
+        <h2 style="margin-top: 0;">Recent Support Inquiries</h2>
+        <table class="data-table">
+            <thead><tr><th>From</th><th>Topic</th><th>Message</th><th>Date</th></tr></thead>
+            <tbody>
+                {% for inq in inquiries %}
+                    <tr><td>{{ inq.name }} ({{ inq.email }})</td><td>{{ inq.topic }}</td><td>{{ inq.message }}</td><td>{{ inq.created_at|date:"M d, Y" }}</td></tr>
+                {% empty %}
+                    <tr><td colspan="4">No support inquiries submitted.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

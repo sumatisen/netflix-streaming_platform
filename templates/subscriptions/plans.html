@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Plans &amp; About — Netflix{% endblock %}
+{% block content %}
+<section class="container" style="padding: 2.5rem 0 4rem;">
+    <span class="eyebrow">MEMBERSHIP &amp; ABOUT</span>
+    <h1 style="margin: 0 0 0.5rem;">Choose the plan that&rsquo;s right for you</h1>
+    <p style="color: var(--text-secondary); margin: 0 0 2rem;">
+        {% if current_sub %}
+            Current plan: <strong>{{ current_sub.plan.name }}</strong> ({{ current_sub.get_status_display }}).
+        {% else %}
+            Flexible streaming plans. Upgrade, downgrade, or cancel anytime.
+        {% endif %}
+    </p>
+
+    {% if billing_sandbox_enabled %}
+        <div class="sandbox-banner" style="margin-bottom: 1.5rem;">
+            Development Sandbox Billing Adapter Active: plan selection runs locally for demonstration without charging real money.
+        </div>
+    {% endif %}
+
+    <div class="plans-grid" style="margin-bottom: 3rem;">
+        {% for plan in plans %}
+            <article class="surface-card" style="display: flex; flex-direction: column; gap: 0.85rem;">
+                <span class="eyebrow">{{ plan.badge|default:"TIER" }}</span>
+                <h2 style="margin: 0;">{{ plan.name }}</h2>
+                <div style="font-size: 1.85rem; font-weight: 700;">{{ plan.display_price }}</div>
+                <p style="color: var(--text-secondary); margin: 0; flex: 1;">{{ plan.description }}</p>
+                <div style="font-size: 0.88rem; color: var(--text-muted); border-top: 1px solid var(--border-hairline); padding-top: 0.75rem;">
+                    Max Resolution: <strong>{{ plan.max_resolution }}</strong><br>
+                    Simultaneous Streams: <strong>{{ plan.max_streams }}</strong>
+                </div>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'subscriptions:checkout' plan.slug %}" class="btn btn-primary btn-full">Select {{ plan.name }}</a>
+                {% else %}
+                    <a href="{% url 'signup' %}?plan={{ plan.slug }}" class="btn btn-primary btn-full">Start with {{ plan.name }}</a>
+                {% endif %}
+            </article>
+        {% endfor %}
+    </div>
+
+    <div class="surface-card" id="about" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+        <div style="max-width: 65ch;">
+            <span class="eyebrow">ABOUT THIS PROJECT</span>
+            <h2 style="margin: 0.2rem 0 0.6rem;">Netflix — Django Streaming Web Application</h2>
+            <p style="color: var(--text-secondary); margin: 0;">
+                Built using pure Django (Templates, ORM, Authentication, CSRF protection, and Byte-Range Video Streaming),
+                inspired by Netflix and React Netflix UI patterns without relying on React or Node.js.
+            </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem;">
+            <a href="{% url 'catalog:browse' %}" class="btn btn-surface">Browse Catalog</a>
+            <a href="{% url 'support:help' %}" class="btn btn-primary">Contact Support</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

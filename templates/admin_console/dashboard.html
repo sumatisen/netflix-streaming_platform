@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Staff Operations Console — Aura Cinema{% endblock %}
+{% block content %}
+<section class="container" style="padding: 2.5rem 0 4rem;">
+    <div class="rail-head" style="margin-bottom: 1.5rem;">
+        <div>
+            <span class="eyebrow">STAFF OPERATIONS</span>
+            <h1 style="margin: 0;">Catalog &amp; Platform Console</h1>
+        </div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <a href="{% url 'staff:title_new' %}" class="btn btn-sm btn-primary">+ New Title</a>
+            <a href="{% url 'staff:support_lookup' %}" class="btn btn-sm btn-surface">User &amp; Support Lookup</a>
+            <a href="{% url 'staff:audit_log' %}" class="btn btn-sm btn-outline">Audit Log</a>
+            <a href="/admin/" class="btn btn-sm btn-outline">Django Admin</a>
+        </div>
+    </div>
+
+    <div class="plans-grid" style="margin-bottom: 2rem;">
+        <div class="surface-card"><strong>{{ stats.published_titles }}</strong><div class="poster-sub">Published Titles</div></div>
+        <div class="surface-card"><strong>{{ stats.draft_titles }}</strong><div class="poster-sub">Drafts Pending</div></div>
+        <div class="surface-card"><strong>{{ stats.total_users }}</strong><div class="poster-sub">Registered Accounts</div></div>
+        <div class="surface-card"><strong>{{ stats.active_subs }}</strong><div class="poster-sub">Active Subscriptions</div></div>
+    </div>
+
+    <div class="surface-card" style="overflow-x: auto;">
+        <h2 style="margin-top: 0;">Catalog Titles</h2>
+        <table class="data-table">
+            <thead>
+                <tr><th>Title</th><th>Type</th><th>Status</th><th>Maturity</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for t in titles_page.object_list %}
+                    <tr>
+                        <td><strong>{{ t.title }}</strong> <span class="poster-sub">({{ t.release_year }})</span></td>
+                        <td>{{ t.get_kind_display }}</td>
+                        <td>{{ t.get_status_display }}</td>
+                        <td>{{ t.maturity_rating }}</td>
+                        <td>
+                            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                                <a href="{% url 'staff:title_edit' t.slug %}" class="btn btn-sm btn-surface">Edit</a>
+                                {% if t.status != 'published' %}
+                                    <form method="post" action="{% url 'staff:title_status' t.slug %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="status" value="published">
+                                        <button type="submit" class="btn btn-sm btn-primary">Publish</button>
+                                    </form>
+                                {% else %}
+                                    <form method="post" action="{% url 'staff:title_status' t.slug %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="status" value="archived">
+                                        <button type="submit" class="btn btn-sm btn-outline">Archive</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

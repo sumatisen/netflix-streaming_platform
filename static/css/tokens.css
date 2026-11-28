@@ -1,0 +1,66 @@
+:root,
+[data-theme="dark"] {
+    /* Netflix Cinema Palette */
+    --bg-canvas: #111111;
+    --bg-pure-black: #000000;
+    --bg-surface: #181818;
+    --bg-elevated: #232323;
+    --bg-chrome: rgba(17, 17, 17, 0.92);
+    --border-hairline: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.28);
+
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --text-muted: #808080;
+
+    --accent-primary: #e50914;
+    --accent-primary-hover: #f6121d;
+    --accent-gold: #e50914;
+    --semantic-success: #46d369;
+    --semantic-warning: #fbbf24;
+    --semantic-danger: #eb3942;
+
+    /* Typography */
+    --font-sans: "Netflix Sans", "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+    /* Radii & Elevation */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --radius-pill: 999px;
+    --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.65);
+    --shadow-modal: 0 28px 70px rgba(0, 0, 0, 0.85);
+
+    /* Motion Tokens */
+    --motion-instant: 100ms;
+    --motion-fast: 160ms;
+    --motion-standard: 240ms;
+    --motion-emphasis: 360ms;
+    --motion-large: 520ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --ease-spring-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring-responsive: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+    --bg-canvas: #f3f4f6;
+    --bg-pure-black: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-elevated: #e5e7eb;
+    --bg-chrome: rgba(255, 255, 255, 0.92);
+    --border-hairline: rgba(15, 23, 42, 0.12);
+    --border-strong: rgba(15, 23, 42, 0.28);
+
+    --text-primary: #111111;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+
+    --accent-primary: #e50914;
+    --accent-primary-hover: #c11119;
+    --shadow-card: 0 10px 26px rgba(15, 23, 42, 0.1);
+    --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.22);
+}

@@ -1,0 +1,192 @@
+@view-transition {
+    navigation: auto;
+}
+
+/* Tactile Press & Surface Transitions */
+.btn,
+.aura-pill,
+.icon-circle {
+    transition:
+        background-color var(--motion-fast) var(--ease-standard),
+        border-color var(--motion-fast) var(--ease-standard),
+        color var(--motion-fast) var(--ease-standard),
+        transform var(--motion-instant) var(--ease-spring-responsive);
+}
+
+.btn:active,
+.aura-pill:active,
+.icon-circle:active {
+    transform: scale(0.97);
+}
+
+/* Poster Card Subtle Scale & Metadata Reveal (Hover + Keyboard Focus Parity) */
+.poster-card {
+    transition:
+        transform var(--motion-standard) var(--ease-spring-soft),
+        box-shadow var(--motion-standard) var(--ease-standard),
+        border-color var(--motion-fast) var(--ease-standard);
+}
+
+.poster-card:hover,
+.poster-card:focus-within {
+    transform: translateY(-3px) scale(1.025);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card);
+    z-index: 4;
+}
+
+.poster-card-actions {
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+        opacity var(--motion-fast) var(--ease-enter),
+        transform var(--motion-fast) var(--ease-spring-soft);
+}
+
+.poster-card:hover .poster-card-actions,
+.poster-card:focus-within .poster-card-actions {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (hover: none) {
+    .poster-card-actions {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Hero Crossfade Sequence */
+.hero-slide {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-large) var(--ease-standard);
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hero-slide.is-active .hero-copy {
+    animation: aura-hero-rise var(--motion-emphasis) var(--ease-spring-soft) both;
+}
+
+@keyframes aura-hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Dialog / Modal & Mobile Bottom Sheet Motion */
+.aura-dialog-backdrop {
+    opacity: 0;
+    transition: opacity var(--motion-standard) var(--ease-standard);
+}
+
+.aura-dialog-backdrop.is-open {
+    opacity: 1;
+}
+
+.aura-dialog-panel {
+    transform: translateY(12px) scale(0.98);
+    transition: transform var(--motion-emphasis) var(--ease-spring-soft);
+}
+
+.aura-dialog-backdrop.is-open .aura-dialog-panel {
+    transform: translateY(0) scale(1);
+}
+
+@media (max-width: 640px) {
+    .aura-dialog-backdrop {
+        align-items: flex-end;
+        padding: 0;
+    }
+    .aura-dialog-panel {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        transform: translateY(24px);
+    }
+}
+
+/* Toast Entrance */
+.toast-item {
+    animation: aura-toast-in var(--motion-standard) var(--ease-spring-responsive) both;
+}
+
+@keyframes aura-toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Skeleton Shimmer */
+.skeleton-block {
+    background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-elevated) 50%, var(--bg-surface) 75%);
+    background-size: 200% 100%;
+    animation: aura-shimmer 1.6s linear infinite;
+    border-radius: var(--radius-sm);
+}
+
+@keyframes aura-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+/* Progressive Scroll Reveal */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+        opacity var(--motion-emphasis) var(--ease-enter),
+        transform var(--motion-emphasis) var(--ease-spring-soft);
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Reduced Motion Guarantee (OS or Profile Preference) */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .poster-card:hover,
+    .poster-card:focus-within {
+        transform: none;
+    }
+    .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+body.reduce-motion .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+}

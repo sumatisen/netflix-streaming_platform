@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{% if title_obj %}Edit {{ title_obj.title }}{% else %}New Title{% endif %} — Staff Console{% endblock %}
+{% block content %}
+<section class="container-narrow" style="padding: 2.5rem 0 4rem;">
+    <a href="{% url 'staff:dashboard' %}" class="rail-link">&larr; Back to Staff Console</a>
+    <h1 style="margin: 0.4rem 0 1.5rem;">{% if title_obj %}Edit Title: {{ title_obj.title }}{% else %}Create Catalog Title{% endif %}</h1>
+
+    <form method="post" class="surface-card stacked-form" style="margin-bottom: 2rem;">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="field-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<span class="field-error">{{ field.errors|striptags }}</span>{% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Save Title Metadata</button>
+    </form>
+
+    {% if title_obj %}
+        <div class="surface-card">
+            <h2 style="margin-top: 0;">Media Assets &amp; Legal Provenance</h2>
+            {% if assets %}
+                <ul style="margin: 0 0 1.25rem; padding-left: 1.25rem;">
+                    {% for a in assets %}
+                        <li>{{ a.asset_type|upper }} · {{ a.quality_label }} · {{ a.get_license_type_display }} ({{ a.storage_key|default:a.source_url }})</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <form method="post" action="{% url 'staff:title_asset' title_obj.slug %}" enctype="multipart/form-data" class="stacked-form">
+                {% csrf_token %}
+                {{ asset_form.as_p }}
+                <button type="submit" class="btn btn-surface">Register Media Asset</button>
+            </form>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

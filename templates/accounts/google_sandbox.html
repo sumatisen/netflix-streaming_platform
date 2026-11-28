@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in with Google — Netflix{% endblock %}
+
+{% block content %}
+<section class="auth-stage">
+    <div class="surface-card auth-card">
+        <span class="eyebrow">DEVELOPMENT SANDBOX</span>
+        <h1 style="margin: 0 0 0.5rem;">Google Sign-In Sandbox</h1>
+        <div class="sandbox-banner" style="margin-bottom: 1.25rem; overflow-wrap: anywhere; word-break: break-word;">
+            Development-only Google OAuth chooser. Set <code>GOOGLE_OAUTH_CLIENT_ID</code> and <code>GOOGLE_OAUTH_CLIENT_SECRET</code> in <code>.env</code> (Redirect URI: <code>{{ callback_uri }}</code>) for live Google Cloud OAuth 2.0.
+        </div>
+
+        <div class="stacked-form" style="margin-bottom: 1.25rem;">
+            <form method="post" action="{% url 'accounts:google_sandbox' %}">
+                {% csrf_token %}
+                <input type="hidden" name="preset" value="elena">
+                <button type="submit" class="btn btn-surface btn-full">Continue as Poorak Pandey (poorak.pandey@gmail.com)</button>
+            </form>
+            <form method="post" action="{% url 'accounts:google_sandbox' %}">
+                {% csrf_token %}
+                <input type="hidden" name="preset" value="arjun">
+                <button type="submit" class="btn btn-surface btn-full">Continue as Gunj Tibrewala (gunj.tibrewala@gmail.com)</button>
+            </form>
+        </div>
+
+        <form method="post" action="{% url 'accounts:google_sandbox' %}" class="stacked-form">
+            {% csrf_token %}
+            <div class="field-group">
+                <label for="gName">Custom Sandbox Name</label>
+                <input type="text" id="gName" name="full_name" placeholder="Viewer Name">
+            </div>
+            <div class="field-group">
+                <label for="gEmail">Custom Sandbox Email</label>
+                <input type="email" id="gEmail" name="email" placeholder="viewer@example.com" required>
+                {% if errors.email %}<span class="field-error">{{ errors.email }}</span>{% endif %}
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Sign In with Sandbox Email</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Search &amp; Discover — Aura Cinema{% endblock %}
+
+{% block content %}
+<section class="container" style="padding: 2.5rem 0 3.5rem;">
+    <h1 style="margin: 0 0 1.25rem;">Search &amp; Filter Catalog</h1>
+
+    <form method="get" action="{% url 'catalog:search' %}" class="surface-card stacked-form" style="margin-bottom: 1.75rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem;">
+            <div class="field-group">
+                <label for="qInput">Keyword</label>
+                <input type="search" id="qInput" name="q" value="{{ query }}" placeholder="Title, actor, genre...">
+            </div>
+            <div class="field-group">
+                <label for="kindSelect">Type</label>
+                <select id="kindSelect" name="kind">
+                    <option value="">All Types</option>
+                    <option value="film" {% if selected_kind == 'film' %}selected{% endif %}>Films</option>
+                    <option value="series" {% if selected_kind == 'series' %}selected{% endif %}>Series</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="genreSelect">Genre</label>
+                <select id="genreSelect" name="genre">
+                    <option value="">All Genres</option>
+                    {% for g in genres %}
+                        <option value="{{ g.slug }}" {% if selected_genre == g.slug %}selected{% endif %}>{{ g.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="yearSelect">Release Year</label>
+                <select id="yearSelect" name="year">
+                    <option value="">Any Year</option>
+                    {% for y in years %}
+                        <option value="{{ y }}" {% if selected_year == y|stringformat:'s' %}selected{% endif %}>{{ y }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="langSelect">Language</label>
+                <select id="langSelect" name="language">
+                    <option value="">All Languages</option>
+                    {% for lang in languages %}
+                        <option value="{{ lang }}" {% if selected_language == lang %}selected{% endif %}>{{ lang }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="sortSelect">Sort By</label>
+                <select id="sortSelect" name="sort">
+                    <option value="popular" {% if selected_sort == 'popular' %}selected{% endif %}>Popularity</option>
+                    <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest First</option>
+                    <option value="title" {% if selected_sort == 'title' %}selected{% endif %}>Title (A–Z)</option>
+                    <option value="runtime" {% if selected_sort == 'runtime' %}selected{% endif %}>Runtime</option>
+                </select>
+            </div>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary">Apply Filters</button>
+            <a href="{% url 'catalog:search' %}" class="btn btn-outline">Clear All</a>
+        </div>
+    </form>
+
+    {% if page_obj.object_list %}
+        <div class="catalog-grid">
+            {% for item in page_obj.object_list %}
+                {% include "components/title_card.html" with item=item %}
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+            <nav style="display: flex; gap: 0.5rem; margin-top: 2rem;" aria-label="Search pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?q={{ query|urlencode }}&kind={{ selected_kind|urlencode }}&genre={{ selected_genre|urlencode }}&sort={{ selected_sort|urlencode }}&page={{ page_obj.previous_page_number }}" class="btn btn-sm btn-surface">Previous</a>
+                {% endif %}
+                <span class="aura-pill active">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a href="?q={{ query|urlencode }}&kind={{ selected_kind|urlencode }}&genre={{ selected_genre|urlencode }}&sort={{ selected_sort|urlencode }}&page={{ page_obj.next_page_number }}" class="btn btn-sm btn-surface">Next</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="surface-card">
+            <h2>No titles matched your search</h2>
+            <p style="color: var(--text-secondary);">Try removing a filter or adjusting your search query.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

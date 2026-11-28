@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Browse — Netflix{% endblock %}
+
+{% block content %}
+{% if heroes %}
+<section class="hero-stage" aria-label="Featured Netflix Banner">
+    {% for hero in heroes %}
+        <div class="hero-slide {% if forloop.first %}is-active{% endif %}">
+            <img src="{% static hero.backdrop_image|default:hero.poster_image %}" alt="{{ hero.title }}" class="hero-backdrop" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+            <div class="hero-scrim"></div>
+            <div class="container hero-copy">
+                <span class="eyebrow" style="color: #E50914;">N {{ hero.get_kind_display|upper }}</span>
+                <h1>{{ hero.title }}</h1>
+                <p class="hero-lead">{{ hero.tagline }}</p>
+                <div class="hero-meta-row">
+                    <span style="color: #46d369; font-weight: 700;">{{ hero.popularity_score }}% Match</span>
+                    <span>{{ hero.release_year }}</span>
+                    <span class="meta-chip">{{ hero.maturity_rating }}</span>
+                    <span>{{ hero.runtime_minutes }} min</span>
+                </div>
+                <div class="hero-actions">
+                    <a href="{% url 'playback:player' hero.slug %}" class="btn btn-lg" style="background: #fff; color: #000;">&#9654; Play</a>
+                    <a href="{% url 'catalog:detail' hero.slug %}" class="btn btn-lg btn-surface">&#9432; More Info</a>
+                    {% if user.is_authenticated %}
+                        <form method="post" action="{% url 'watchlist:toggle' hero.slug %}" class="js-mylist-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <button type="submit" class="btn btn-lg btn-outline" aria-pressed="{% if hero.id in watchlist_ids %}true{% else %}false{% endif %}">
+                                {% if hero.id in watchlist_ids %}Saved in My List{% else %}+ My List{% endif %}
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+
+    {% if heroes|length > 1 %}
+    <div class="hero-controls">
+        <button type="button" class="btn btn-sm btn-surface" id="heroPrevBtn" aria-label="Previous featured">&lsaquo;</button>
+        <button type="button" class="btn btn-sm btn-surface" id="heroPauseBtn">Pause</button>
+        <button type="button" class="btn btn-sm btn-surface" id="heroNextBtn" aria-label="Next featured">&rsaquo;</button>
+    </div>
+    {% endif %}
+</section>
+{% endif %}
+
+{% if continue_watching %}
+<section class="container rail-section">
+    <div class="rail-head">
+        <h2>Continue Watching{% if active_profile %} for {{ active_profile.name }}{% endif %}</h2>
+        <a href="{% url 'playback:history' %}" class="rail-link">Watch History &rsaquo;</a>
+    </div>
+    <div class="rail-track">
+        {% for entry in continue_watching %}
+            {% include "components/title_card.html" with item=entry.title progress_pct=entry.percent_watched episode_id=entry.episode_id %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if originals %}
+<section class="container rail-section">
+    <div class="rail-head">
+        <h2>NETFLIX ORIGINALS</h2>
+        <a href="{% url 'catalog:series' %}" class="rail-link">TV Shows &rsaquo;</a>
+    </div>
+    <div class="rail-track">
+        {% for item in originals %}
+            {% include "components/title_card.html" with item=item %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if recommended %}
+<section class="container rail-section">
+    <div class="rail-head">
+        <h2>Top Rated &amp; Recommended{% if active_profile %} for {{ active_profile.name }}{% endif %}</h2>
+        <a href="{% url 'catalog:search' %}" class="rail-link">Explore All &rsaquo;</a>
+    </div>
+    <div class="rail-track">
+        {% for item in recommended %}
+            {% include "components/title_card.html" with item=item %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% for g_row in genre_rows %}
+<section class="container rail-section">
+    <div class="rail-head">
+        <h2>{{ g_row.genre.name }}</h2>
+        <a href="{% url 'catalog:genre' g_row.genre.slug %}" class="rail-link">See All {{ g_row.genre.name }} &rsaquo;</a>
+    </div>
+    <div class="rail-track">
+        {% for item in g_row.items %}
+            {% include "components/title_card.html" with item=item %}
+        {% endfor %}
+    </div>
+</section>
+{% endfor %}
+
+<div style="height: 3rem;"></div>
+{% endblock %}

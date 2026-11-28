@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }} — Aura Cinema{% endblock %}
+
+{% block content %}
+<section class="container" style="padding: 2.5rem 0 3.5rem;">
+    <div class="rail-head" style="margin-bottom: 1.5rem;">
+        <div>
+            <span class="eyebrow">CURATED CATALOG</span>
+            <h1 style="margin: 0;">{{ page_title }}</h1>
+            {% if page_subtitle %}<p style="color: var(--text-secondary); margin: 0.35rem 0 0;">{{ page_subtitle }}</p>{% endif %}
+        </div>
+        <a href="{% url 'catalog:search' %}" class="btn btn-sm btn-outline">Advanced Filters</a>
+    </div>
+
+    {% if page_obj.object_list %}
+        <div class="catalog-grid">
+            {% for item in page_obj.object_list %}
+                {% include "components/title_card.html" with item=item %}
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+            <nav style="display: flex; gap: 0.5rem; margin-top: 2rem;" aria-label="Pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-sm btn-surface">Previous</a>
+                {% endif %}
+                <span class="aura-pill active">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}" class="btn btn-sm btn-surface">Next</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="surface-card">
+            <h2>No titles available for this view</h2>
+            <p style="color: var(--text-secondary);">No published titles matched the current profile's maturity and availability settings.</p>
+            <a href="{% url 'catalog:browse' %}" class="btn btn-primary">Return to Browse</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

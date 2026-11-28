@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Select Profile — Aura Cinema{% endblock %}
+
+{% block content %}
+<section class="container" style="padding: 3.5rem 0; text-align: center;">
+    <span class="eyebrow">PROFILES</span>
+    <h1 style="margin: 0 0 0.5rem;">Who is watching?</h1>
+    <p style="color: var(--text-secondary); margin: 0;">Watchlists, playback positions, and maturity filters stay separate per profile.</p>
+
+    <div class="profiles-grid">
+        {% for prof in profiles %}
+            <div class="profile-card">
+                <a href="{% url 'profiles:switch' prof.id %}" class="profile-avatar-lg avatar-{{ prof.avatar_key }}" aria-label="Switch to {{ prof.name }}">
+                    {{ prof.name|slice:":1"|upper }}
+                </a>
+                <strong>{{ prof.name }}</strong>
+                <span style="font-size: 0.78rem; color: var(--text-muted);">
+                    {% if prof.is_kids %}Kids Mode ({{ prof.maturity_level }}){% else %}{{ prof.maturity_level }}{% endif %}
+                </span>
+                {% if manage_mode %}
+                    <div style="display: flex; gap: 0.4rem;">
+                        <a href="{% url 'profiles:edit' prof.id %}" class="btn btn-sm btn-surface">Edit</a>
+                        {% if profiles|length > 1 %}
+                            <form method="post" action="{% url 'profiles:delete' prof.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% if profiles|length < max_profiles %}
+            <div class="profile-card">
+                <button type="button" class="profile-avatar-lg" style="background: var(--bg-elevated); border: 2px dashed var(--border-strong); color: var(--text-secondary);" data-open-dialog="addProfileDialog" aria-label="Create new profile">
+                    +
+                </button>
+                <strong>Add Profile</strong>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if manage_mode %}
+        <a href="{% url 'profiles:select' %}" class="btn btn-primary">Done Managing</a>
+    {% else %}
+        <a href="{% url 'profiles:select' %}?manage=1" class="btn btn-outline">Manage Profiles</a>
+    {% endif %}
+</section>
+
+<div class="aura-dialog-backdrop" id="addProfileDialog" hidden role="dialog" aria-modal="true" aria-labelledby="addProfileHeading">
+    <div class="aura-dialog-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2 id="addProfileHeading" style="margin: 0;">Create Profile</h2>
+            <button type="button" class="toast-close" data-close-dialog aria-label="Close dialog">&times;</button>
+        </div>
+        <form method="post" action="{% url 'profiles:create' %}" class="stacked-form">
+            {% csrf_token %}
+            <div class="field-group">
+                <label for="id_name">Display Name</label>
+                <input type="text" id="id_name" name="name" maxlength="40" required>
+            </div>
+            <div class="field-group">
+                <label for="id_avatar_key">Avatar Theme</label>
+                {{ form.avatar_key }}
+            </div>
+            <div class="field-group">
+                <label for="id_maturity_level">Maturity Rating Ceiling</label>
+                {{ form.maturity_level }}
+            </div>
+            <div class="field-group">
+                <label for="id_preferred_language">Language</label>
+                <input type="text" id="id_preferred_language" name="preferred_language" value="en">
+            </div>
+            <input type="hidden" name="preferred_subtitles" value="en">
+            <input type="hidden" name="preferred_audio" value="en">
+            <label style="display: inline-flex; gap: 0.5rem; align-items: center;">
+                <input type="checkbox" name="is_kids">
+                <span>Kids Mode (enforces server-side PG restriction)</span>
+            </label>
+            <label style="display: inline-flex; gap: 0.5rem; align-items: center;">
+                <input type="checkbox" name="autoplay_next" checked>
+                <span>Autoplay next episode</span>
+            </label>
+            <label style="display: inline-flex; gap: 0.5rem; align-items: center;">
+                <input type="checkbox" name="reduce_motion">
+                <span>Prefer reduced motion in this profile</span>
+            </label>
+            <div style="display: flex; gap: 0.75rem;">
+                <button type="submit" class="btn btn-primary">Create Profile</button>
+                <button type="button" class="btn btn-outline" data-close-dialog>Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

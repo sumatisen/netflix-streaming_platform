@@ -1,78 +1,103 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="{{ ui_theme|default:'dark' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Netflix — Movies, Series & Originals{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>{% block title %}Netflix — Watch TV Shows Online, Watch Movies Online{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'icons/favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+    <link rel="stylesheet" href="{% static 'css/motion.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aura.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}">
-    <header class="site-header {% block header_class %}{% endblock %}">
+<body class="{% if reduce_motion %}reduce-motion{% endif %}">
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    <div id="liveAnnouncer" class="sr-only" aria-live="polite"></div>
+
+    <header class="site-header" id="siteHeader">
         <div class="container header-inner">
-            <a href="{% url 'home' %}" class="brand-logo" aria-label="Netflix Home">
-                <span class="brand-mark">N</span>
-                <span class="brand-text">NETFLIX</span>
+            <a href="{% url 'catalog:landing' %}" class="brand-mark-link" aria-label="NETFLIX Home" style="color: #E50914; font-size: 1.75rem; font-weight: 900; letter-spacing: 0.08em; line-height: 1;">
+                NETFLIX
             </a>
 
-            <button
-                type="button"
-                class="nav-toggle"
-                id="navToggle"
-                aria-label="Toggle navigation menu"
-                aria-expanded="false"
-                aria-controls="primaryNav"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <button type="button" class="nav-toggle" id="navToggle" aria-controls="primaryNav" aria-expanded="false">Menu</button>
 
-            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+            <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
                 <ul class="nav-links">
-                    <li>
-                        <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
-                    </li>
-                    <li>
-                        <a href="{% url 'browse' %}" class="nav-link {% if request.resolver_match.url_name == 'browse' and not mylist_only %}active{% endif %}">Browse</a>
-                    </li>
-                    <li>
-                        <a href="{% url 'browse' %}?mylist=1" class="nav-link {% if mylist_only %}active{% endif %}">My List</a>
-                    </li>
-                    <li>
-                        <a href="{% url 'plans' %}" class="nav-link {% if request.resolver_match.url_name == 'plans' %}active{% endif %}">Plans &amp; About</a>
-                    </li>
-                    <li>
-                        <a href="{% url 'plans' %}#contact" class="nav-link">Contact</a>
-                    </li>
+                    <li><a href="{% url 'catalog:landing' %}" class="nav-link {% if is_landing %}active{% endif %}">Home</a></li>
+                    <li><a href="{% url 'catalog:browse' %}" class="nav-link {% if request.resolver_match.url_name == 'browse' %}active{% endif %}">Browse</a></li>
+                    <li><a href="{% url 'catalog:series' %}" class="nav-link {% if active_kind == 'series' %}active{% endif %}">TV Shows</a></li>
+                    <li><a href="{% url 'catalog:films' %}" class="nav-link {% if active_kind == 'film' %}active{% endif %}">Movies</a></li>
+                    <li><a href="{% url 'watchlist:mylist' %}" class="nav-link {% if request.resolver_match.app_name == 'watchlist' %}active{% endif %}">My List</a></li>
+                    <li><a href="{% url 'plans' %}" class="nav-link {% if request.resolver_match.namespace == 'subscriptions' or request.resolver_match.url_name == 'plans' %}active{% endif %}">Plans &amp; About</a></li>
+                    <li><a href="{% url 'support:help' %}" class="nav-link {% if request.resolver_match.namespace == 'support' %}active{% endif %}">Contact</a></li>
+                    {% if user.is_authenticated and user.is_staff %}
+                        <li><a href="{% url 'staff:dashboard' %}" class="nav-link {% if request.resolver_match.namespace == 'staff' %}active{% endif %}">Staff</a></li>
+                    {% endif %}
                 </ul>
 
                 <div class="nav-actions">
-                    {% if user.is_authenticated %}
-                        <span class="user-pill" title="Signed in as {{ user.username }}">
-                            Hi, {{ user.first_name|default:user.username }}
-                        </span>
-                        <form method="post" action="{% url 'logout' %}" class="inline-form">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-outline btn-sm">Sign Out</button>
+                    <div class="search-popover-wrap">
+                        <form method="get" action="{% url 'catalog:search' %}" class="search-bar-inline" role="search">
+                            <label for="navSearchInput" class="sr-only">Search catalog</label>
+                            <input
+                                type="search"
+                                id="navSearchInput"
+                                name="q"
+                                value="{{ query|default:'' }}"
+                                placeholder="Titles, genres, cast..."
+                                autocomplete="off"
+                            >
+                            <button type="submit" class="btn btn-sm btn-surface" aria-label="Search">Search</button>
                         </form>
+                        <div class="search-suggestions" id="navSearchSuggest" role="listbox" hidden></div>
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        <div class="profile-menu-wrap">
+                            <button type="button" class="profile-pill-btn" id="profileMenuBtn" aria-expanded="false" aria-controls="profileMenuPanel">
+                                <span class="avatar-chip avatar-{{ active_profile.avatar_key|default:'sapphire' }}">
+                                    {{ active_profile.name|slice:":1"|upper|default:"N" }}
+                                </span>
+                                <span>{{ active_profile.name|default:"Profile" }}</span>
+                            </button>
+                            <div class="dropdown-panel" id="profileMenuPanel" hidden>
+                                {% for prof in user_profiles %}
+                                    <a href="{% url 'profiles:switch' prof.id %}" class="menu-link">
+                                        <span class="avatar-chip avatar-{{ prof.avatar_key }}">{{ prof.name|slice:":1"|upper }}</span>
+                                        <span>{{ prof.name }}{% if prof.is_kids %} (Kids){% endif %}</span>
+                                    </a>
+                                {% endfor %}
+                                <hr class="menu-sep">
+                                <a href="{% url 'profiles:select' %}" class="menu-link">Manage Profiles</a>
+                                <a href="{% url 'accounts:settings' %}" class="menu-link">Account &amp; Privacy</a>
+                                <a href="{% url 'playback:history' %}" class="menu-link">Watch History</a>
+                                <a href="{% url 'subscriptions:plans' %}" class="menu-link">Plans &amp; Billing</a>
+                                <hr class="menu-sep">
+                                <form method="post" action="{% url 'accounts:logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="menu-link">Sign out of Netflix</button>
+                                </form>
+                            </div>
+                        </div>
                     {% else %}
-                        <a href="{% url 'login' %}" class="btn btn-outline btn-sm">Sign In</a>
-                        <a href="{% url 'signup' %}" class="btn btn-primary btn-sm">Sign Up</a>
+                        <a href="{% url 'login' %}" class="btn btn-sm btn-outline">Sign In</a>
+                        <a href="{% url 'signup' %}" class="btn btn-sm btn-primary">Sign Up</a>
                     {% endif %}
                 </div>
             </nav>
         </div>
     </header>
 
-    <main class="site-main">
+    <main id="mainContent">
         {% if messages %}
-            <div class="container messages-wrap" role="status" aria-live="polite">
+            <div class="toast-container" role="status" aria-live="polite">
                 {% for message in messages %}
-                    <div class="alert alert-{{ message.tags|default:'info' }}">
+                    <div class="toast-item toast-{{ message.tags|default:'info' }}">
                         <span>{{ message }}</span>
-                        <button type="button" class="alert-close" aria-label="Dismiss message">&times;</button>
+                        <button type="button" class="toast-close" aria-label="Dismiss">&times;</button>
                     </div>
                 {% endfor %}
             </div>
@@ -82,65 +107,35 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container footer-inner">
-            <div class="footer-brand">
-                <a href="{% url 'home' %}" class="brand-logo footer-logo">
-                    <span class="brand-mark">N</span>
-                    <span class="brand-text">NETFLIX</span>
-                </a>
-                <p class="footer-desc">
-                    A Django streaming web application project inspired by Netflix.
-                    Explore curated series, films, and interactive watchlists.
-                </p>
+        <div class="container">
+            <p style="margin: 0 0 1.25rem;">
+                <strong style="color: #E50914;">NETFLIX</strong> &mdash; Django Streaming Entertainment Web Application. Questions? Contact us via <a href="{% url 'support:help' %}" style="text-decoration: underline;">Help &amp; Support</a>.
+            </p>
+            <div class="footer-links" style="margin-bottom: 1.25rem;">
+                <a href="{% url 'catalog:landing' %}">Home</a>
+                <a href="{% url 'catalog:browse' %}">Browse Catalog</a>
+                <a href="{% url 'catalog:series' %}">TV Shows</a>
+                <a href="{% url 'catalog:films' %}">Movies</a>
+                <a href="{% url 'watchlist:mylist' %}">My List</a>
+                <a href="{% url 'plans' %}">Plans &amp; About</a>
+                <a href="{% url 'support:help' %}">Contact Us</a>
+                <a href="{% url 'core:privacy' %}">Privacy</a>
+                <a href="{% url 'core:terms' %}">Terms</a>
+                <a href="{% url 'core:accessibility' %}">Accessibility</a>
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'login' %}">Sign In</a>
+                    <a href="{% url 'signup' %}">Sign Up</a>
+                {% else %}
+                    <a href="{% url 'accounts:settings' %}">Account</a>
+                {% endif %}
             </div>
-
-            <div class="footer-columns">
-                <div class="footer-col">
-                    <h3>Explore</h3>
-                    <ul>
-                        <li><a href="{% url 'home' %}">Home</a></li>
-                        <li><a href="{% url 'browse' %}">Browse Catalog</a></li>
-                        <li><a href="{% url 'browse' %}?type=Series">TV Series</a></li>
-                        <li><a href="{% url 'browse' %}?type=Movie">Movies</a></li>
-                        <li><a href="{% url 'browse' %}?mylist=1">My List</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h3>Membership</h3>
-                    <ul>
-                        <li><a href="{% url 'plans' %}">Plans &amp; Pricing</a></li>
-                        <li><a href="{% url 'plans' %}#about">About Netflix</a></li>
-                        <li><a href="{% url 'home' %}#faq">FAQ</a></li>
-                        <li><a href="{% url 'plans' %}#contact">Contact &amp; Help</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h3>Account</h3>
-                    <ul>
-                        {% if user.is_authenticated %}
-                            <li><a href="{% url 'browse' %}?mylist=1">Saved Watchlist</a></li>
-                            <li>
-                                <form method="post" action="{% url 'logout' %}" class="inline-form">
-                                    {% csrf_token %}
-                                    <button type="submit" class="footer-link-btn">Sign Out</button>
-                                </form>
-                            </li>
-                        {% else %}
-                            <li><a href="{% url 'login' %}">Sign In</a></li>
-                            <li><a href="{% url 'signup' %}">Create Account</a></li>
-                        {% endif %}
-                        <li><a href="{% url 'plans' %}#privacy">Privacy &amp; Terms</a></li>
-                    </ul>
-                </div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">
+                &copy; 2026 Netflix Django Project &middot; Built with Django Templates, ORM, Authentication &amp; Custom CSS.
             </div>
-        </div>
-        <div class="container footer-bottom">
-            <p>&copy; 2026 Netflix Django Project. Built with Django Templates, Views &amp; Authentication.</p>
         </div>
     </footer>
 
-    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/aura.js' %}" defer></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>
-

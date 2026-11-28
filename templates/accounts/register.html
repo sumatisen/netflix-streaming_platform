@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign Up — Netflix{% endblock %}
+
+{% block content %}
+<section class="auth-stage" style="position: relative; background: #000; overflow: hidden;">
+    <img src="{% static 'images/backdrops/inception.jpg' %}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4;" aria-hidden="true">
+    <div class="surface-card auth-card" style="position: relative; z-index: 2; width: min(520px, 100%); background: rgba(0, 0, 0, 0.84);">
+        <span class="eyebrow">START STREAMING</span>
+        <h1 style="margin: 0 0 0.4rem;">Create Your Account</h1>
+        <p style="color: var(--text-secondary); margin: 0 0 1.4rem;">Sign up to save titles to My List, create profiles, and stream anytime.</p>
+
+        <a href="{% url 'accounts:google_login' %}" class="btn-google" style="margin-bottom: 1rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.6 3.9-5.4 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.8 9.1-9.2 0-.6-.1-1.1-.2-1.6H12z"/>
+                <path fill="#34A853" d="M3.5 7.4l3.2 2.3C7.6 7.8 9.6 6.4 12 6.4c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5c-3.7 0-6.9 2.1-8.5 4.9z"/>
+                <path fill="#FBBC05" d="M12 21.5c2.5 0 4.6-.8 6.2-2.2l-2.9-2.4c-.8.6-1.9 1-3.3 1-3.7 0-5.1-2.5-5.4-3.8l-3.2 2.5c1.5 3 4.7 4.9 8.6 4.9z"/>
+                <path fill="#4285F4" d="M21.1 12.3c0-.6-.1-1.1-.2-1.6H12v3.9h5.4c-.3 1.4-1.1 2.4-2.1 3.1l2.9 2.4c1.7-1.6 2.9-4 2.9-7.8z"/>
+            </svg>
+            <span>Sign up with Google</span>
+        </a>
+
+        <form method="post" action="{% url 'accounts:register' %}" class="stacked-form" novalidate>
+            {% csrf_token %}
+
+            <div class="field-group">
+                <label for="id_full_name">Full Name</label>
+                <input type="text" id="id_full_name" name="full_name" value="{{ form.full_name.value|default:'' }}" required>
+                {% if form.full_name.errors %}<span class="field-error">{{ form.full_name.errors|striptags }}</span>{% endif %}
+            </div>
+
+            <div class="field-group">
+                <label for="id_username">Username</label>
+                <input type="text" id="id_username" name="username" value="{{ form.username.value|default:'' }}" required>
+                {% if form.username.errors %}<span class="field-error">{{ form.username.errors|striptags }}</span>{% endif %}
+            </div>
+
+            <div class="field-group">
+                <label for="id_email">Email Address</label>
+                <input type="email" id="id_email" name="email" value="{{ form.email.value|default:'' }}" required>
+                {% if form.email.errors %}<span class="field-error">{{ form.email.errors|striptags }}</span>{% endif %}
+            </div>
+
+            <div class="field-group">
+                <label for="id_plan_slug">Membership Plan</label>
+                <select id="id_plan_slug" name="plan_slug">
+                    {% for plan in plans %}
+                        <option value="{{ plan.slug }}" {% if form.plan_slug.value == plan.slug %}selected{% endif %}>
+                            {{ plan.name }} ({{ plan.display_price }} &middot; {{ plan.max_resolution }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label for="id_password">Password (minimum 8 characters)</label>
+                <input type="password" id="id_password" name="password" autocomplete="new-password" required>
+                {% if form.password.errors %}<span class="field-error">{{ form.password.errors|striptags }}</span>{% endif %}
+            </div>
+
+            <div class="field-group">
+                <label for="id_confirm_password">Confirm Password</label>
+                <input type="password" id="id_confirm_password" name="confirm_password" autocomplete="new-password" required>
+                {% if form.confirm_password.errors %}<span class="field-error">{{ form.confirm_password.errors|striptags }}</span>{% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-lg btn-primary btn-full">Sign Up</button>
+        </form>
+
+        <div style="margin-top: 1.35rem; font-size: 0.92rem; color: var(--text-secondary);">
+            <p style="margin: 0 0 0.45rem;">Already have an account? <a href="{% url 'login' %}" style="color: #fff; font-weight: 700;">Sign in now</a>.</p>
+            <p style="margin: 0;"><a href="{% url 'catalog:landing' %}">&larr; Return to Home</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

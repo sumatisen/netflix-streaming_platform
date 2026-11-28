@@ -1,0 +1,39 @@
+{% load static %}
+<article class="poster-card {% if landscape %}poster-card-landscape{% endif %} reveal-on-scroll">
+    <a href="{% url 'catalog:detail' item.slug %}" class="poster-media">
+        <img
+            src="{% if landscape and item.backdrop_image %}{% static item.backdrop_image %}{% else %}{% static item.poster_image %}{% endif %}"
+            alt="{{ item.title }}"
+            loading="lazy"
+            width="{% if landscape %}280{% else %}190{% endif %}"
+            height="{% if landscape %}158{% else %}285{% endif %}"
+        >
+        {% if progress_pct %}
+            <div class="progress-bar-track" aria-label="{{ progress_pct }}% watched">
+                <div class="progress-bar-fill" style="width: {{ progress_pct }}%;"></div>
+            </div>
+        {% endif %}
+    </a>
+    <div class="poster-body">
+        <h3 class="poster-title">
+            <a href="{% url 'catalog:detail' item.slug %}">{{ item.title }}</a>
+        </h3>
+        <div class="poster-sub">
+            {{ item.get_kind_display }} &middot; {{ item.release_year }} &middot; {{ item.maturity_rating }}
+        </div>
+        {% if user.is_authenticated %}
+            <div class="poster-card-actions">
+                <a href="{% url 'playback:player' item.slug %}{% if episode_id %}?episode={{ episode_id }}{% endif %}" class="btn btn-sm btn-primary">
+                    {% if progress_pct %}Resume{% else %}Play{% endif %}
+                </a>
+                <form method="post" action="{% url 'watchlist:toggle' item.slug %}" class="js-mylist-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="btn btn-sm btn-surface" aria-pressed="{% if item.id in watchlist_ids %}true{% else %}false{% endif %}">
+                        {% if item.id in watchlist_ids %}Saved{% else %}+ My List{% endif %}
+                    </button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+</article>
